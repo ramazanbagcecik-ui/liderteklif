@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
   const menuButtons = document.querySelectorAll(".menu-item[data-page]");
   const pages = document.querySelectorAll(".page");
