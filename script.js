@@ -16,12 +16,46 @@ document.addEventListener("DOMContentLoaded", function () {
     currency: "TRY"
   });
 
+  const statuses = [
+    "Beklemede",
+    "Görüşülüyor",
+    "Onaylandı",
+    "Reddedildi",
+    "Tamamlandı"
+  ];
+
   let quotes = [];
+  let editingQuoteId = null;
 
   try {
-    quotes = JSON.parse(localStorage.getItem("liderteklif_quotes")) || [];
+    const stored = JSON.parse(
+      localStorage.getItem("liderteklif_quotes")
+    );
+    quotes = Array.isArray(stored) ? stored : [];
   } catch (error) {
     quotes = [];
+  }
+
+  function saveStorage() {
+    try {
+      localStorage.setItem(
+        "liderteklif_quotes",
+        JSON.stringify(quotes)
+      );
+      return true;
+    } catch (error) {
+      alert("Kayıt yapılamadı. Tarayıcı depolama alanını kontrol edin.");
+      return false;
+    }
+  }
+
+  function localDate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return year + "-" + month + "-" + day;
   }
 
   function showPage(pageId) {
@@ -33,7 +67,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     menuButtons.forEach(function (button) {
-      button.classList.toggle("active", button.dataset.page === pageId);
+      button.classList.toggle(
+        "active",
+        button.dataset.page === pageId
+      );
     });
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -52,25 +89,13 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   function createQuoteNumber() {
-    const now = new Date();
-    const date = [
-      now.getFullYear(),
-      String(now.getMonth() + 1).padStart(2, "0"),
-      String(now.getDate()).padStart(2, "0")
-    ].join("");
-
-    const suffix = String(Date.now()).slice(-5);
-    return "LT-" + date + "-" + suffix;
+    const date = localDate().replace(/-/g, "");
+    return "LT-" + date + "-" + String(Date.now()).slice(-5);
   }
 
-  function openQuoteForm() {
-    quoteList.hidden = true;
-    quoteForm.hidden = false;
-
+  function resetQuoteForm() {
     document.getElementById("quote-number").value = createQuoteNumber();
-    document.getElementById("quote-date").value =
-      new Date().toISOString().slice(0, 10);
-
+    document.getElementById("quote-date").value = localDate();
     document.getElementById("quote-customer").value = "";
     document.getElementById("quote-contact").value = "";
     document.getElementById("quote-phone").value = "";
@@ -86,17 +111,26 @@ document.addEventListener("DOMContentLoaded", function () {
     itemsContainer.innerHTML = "";
     addQuoteRow();
     calculateTotals();
+  }
+
+  function openQuoteForm() {
+    editingQuoteId = null;
+    resetQuoteForm();
+
+    quoteList.hidden = true;
+    quoteForm.hidden = false;
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function closeQuoteForm() {
+    editingQuoteId = null;
     quoteForm.hidden = true;
     quoteList.hidden = false;
     renderQuotes();
   }
 
-  function addQuoteRow() {
+  function addQuoteRow(item) {
     const row = document.createElement("div");
     row.className = "quote-item-row";
 
@@ -158,6 +192,34 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
 
     itemsContainer.appendChild(row);
+
+    if (item) {
+      const unitSelect = row.querySelector(".item-unit-select");
+      const customInput = row.querySelector(".custom-unit");
+
+      const standardUnits = Array.from(unitSelect.options).map(
+        function (option) {
+          return option.value;
+        }
+      );
+
+      if (standardUnits.includes(item.unit)) {
+        unitSelect.value = item.unit;
+      } else {
+        unitSelect.value = "Özel Birim";
+        customInput.value = item.unit || "";
+        customInput.hidden = false;
+      }
+
+      row.querySelector(".item-name").value = item.name || "";
+      row.querySelector(".item-quantity-input").value =
+        item.quantity ?? 1;
+      row.querySelector(".item-price-input").value =
+        item.price ?? 0;
+      row.querySelector(".item-vat-select").value =
+        String(item.vat ?? 20);
+    }
+
     calculateTotals();
   }
 
@@ -190,13 +252,10 @@ document.addEventListener("DOMContentLoaded", function () {
       const lineTotal = quantity * price;
       subtotal += lineTotal;
 
-      row.querySelector(".item-total-value").value = money.format(lineTotal);
+      row.querySelector(".item-total-value").value =
+        money.format(lineTotal);
 
-      return {
-        row,
-        lineTotal,
-        vatRate
-      };
+      return { lineTotal, vatRate };
     });
 
     const discountValue = getNumber(
@@ -242,8 +301,11 @@ document.addEventListener("DOMContentLoaded", function () {
     return Array.from(
       itemsContainer.querySelectorAll(".quote-item-row")
     ).map(function (row) {
-      const selectedUnit = row.querySelector(".item-unit-select").value;
-      const customUnit = row.querySelector(".custom-unit").value.trim();
+      const selectedUnit =
+        row.querySelector(".item-unit-select").value;
+
+      const customUnit =
+        row.querySelector(".custom-unit").value.trim();
 
       return {
         name: row.querySelector(".item-name").value.trim(),
@@ -264,7 +326,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function saveQuote() {
-    const customer = document.getElementById("quote-customer").value.trim();
+    const customer =
+      document.getElementById("quote-customer").value.trim();
 
     if (!customer) {
       alert("Lütfen müşteri veya firma adını girin.");
@@ -274,10 +337,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const items = getQuoteItems();
 
-    if (items.length === 0 || items.some(function (item) {
-      return !item.name || item.quantity <= 0 ||
-        item.price < 0 || !item.unit;
-    })) {
+    if (
+      items.length === 0 ||
+      items.some(function (item) {
+        return !item.name ||
+          item.quantity <= 0 ||
+          !item.unit;
+      })
+    ) {
       alert("Lütfen ürün/hizmet, miktar ve birim bilgilerini kontrol edin.");
       return;
     }
@@ -291,8 +358,36 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("quote-discount").value
     );
 
+    const newStatus =
+      document.getElementById("quote-status").value;
+
+    const existingIndex = quotes.findIndex(function (quote) {
+      return quote.id === editingQuoteId;
+    });
+
+    const existingQuote = existingIndex >= 0
+      ? quotes[existingIndex]
+      : null;
+
+    const history = existingQuote &&
+      Array.isArray(existingQuote.history)
+      ? [...existingQuote.history]
+      : [];
+
+    if (existingQuote && existingQuote.status !== newStatus) {
+      history.push({
+        status: newStatus,
+        note: "Teklif düzenlenirken durum değiştirildi.",
+        date: new Date().toISOString(),
+        by: "Yönetici"
+      });
+    }
+
     const quote = {
-      id: document.getElementById("quote-number").value,
+      id: existingQuote
+        ? existingQuote.id
+        : document.getElementById("quote-number").value,
+
       date: document.getElementById("quote-date").value,
       customer,
       contact: document.getElementById("quote-contact").value.trim(),
@@ -304,24 +399,224 @@ document.addEventListener("DOMContentLoaded", function () {
       discountType,
       discountValue,
       payment: document.getElementById("quote-payment").value.trim(),
-      status: document.getElementById("quote-status").value,
+      status: newStatus,
       notes: document.getElementById("quote-notes").value.trim(),
       totals,
-      createdAt: new Date().toISOString()
+      createdAt: existingQuote
+        ? existingQuote.createdAt
+        : new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      history
     };
 
-    quotes.unshift(quote);
+    const oldQuotes = [...quotes];
 
-    try {
-      localStorage.setItem("liderteklif_quotes", JSON.stringify(quotes));
-    } catch (error) {
-      quotes.shift();
-      alert("Kayıt yapılamadı. Tarayıcınızda yeterli depolama alanı olmayabilir.");
+    if (existingIndex >= 0) {
+      quotes[existingIndex] = quote;
+    } else {
+      quotes.unshift(quote);
+    }
+
+    if (!saveStorage()) {
+      quotes = oldQuotes;
       return;
     }
 
     closeQuoteForm();
-    alert("Teklif başarıyla kaydedildi.");
+
+    alert(
+      existingQuote
+        ? "Teklif başarıyla güncellendi."
+        : "Teklif başarıyla kaydedildi."
+    );
+  }
+
+  function editQuote(id) {
+    const quote = quotes.find(function (item) {
+      return item.id === id;
+    });
+
+    if (!quote) return;
+
+    editingQuoteId = id;
+
+    document.getElementById("quote-number").value = quote.id;
+    document.getElementById("quote-date").value =
+      quote.date || localDate();
+    document.getElementById("quote-customer").value =
+      quote.customer || "";
+    document.getElementById("quote-contact").value =
+      quote.contact || "";
+    document.getElementById("quote-phone").value =
+      quote.phone || "";
+    document.getElementById("quote-email").value =
+      quote.email || "";
+    document.getElementById("quote-project").value =
+      quote.project || "";
+    document.getElementById("quote-validity").value =
+      quote.validity || "15 gün";
+    document.getElementById("quote-discount").value =
+      quote.discountValue ?? 0;
+    document.getElementById("quote-discount-type").value =
+      quote.discountType || "amount";
+    document.getElementById("quote-payment").value =
+      quote.payment || "";
+    document.getElementById("quote-status").value =
+      quote.status || "Beklemede";
+    document.getElementById("quote-notes").value =
+      quote.notes || "";
+
+    itemsContainer.innerHTML = "";
+
+    if (Array.isArray(quote.items) && quote.items.length) {
+      quote.items.forEach(function (item) {
+        addQuoteRow(item);
+      });
+    } else {
+      addQuoteRow();
+    }
+
+    calculateTotals();
+
+    quoteList.hidden = true;
+    quoteForm.hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function viewQuote(id) {
+    const quote = quotes.find(function (item) {
+      return item.id === id;
+    });
+
+    if (!quote) return;
+
+    const lines = (quote.items || []).map(function (item, index) {
+      return (
+        (index + 1) + ". " + item.name +
+        " | " + item.quantity + " " + item.unit +
+        " | " + money.format(item.price) +
+        " | KDV %" + item.vat
+      );
+    });
+
+    const history = Array.isArray(quote.history)
+      ? quote.history.map(function (entry) {
+          const date = new Date(entry.date).toLocaleString("tr-TR");
+          return date + " - " + entry.status +
+            (entry.note ? " - " + entry.note : "");
+        })
+      : [];
+
+    const details = [
+      "TEKLİF DETAYI",
+      "------------------------------",
+      "Teklif No: " + quote.id,
+      "Tarih: " + (quote.date || ""),
+      "Müşteri: " + quote.customer,
+      "Yetkili: " + (quote.contact || "-"),
+      "Telefon: " + (quote.phone || "-"),
+      "E-posta: " + (quote.email || "-"),
+      "Proje: " + (quote.project || "-"),
+      "Geçerlilik: " + (quote.validity || "-"),
+      "",
+      "ÜRÜN VE HİZMETLER",
+      "------------------------------",
+      ...lines,
+      "",
+      "Ara toplam: " + money.format(quote.totals?.subtotal || 0),
+      "İndirim: " + money.format(quote.totals?.discount || 0),
+      "KDV: " + money.format(quote.totals?.vatTotal || 0),
+      "GENEL TOPLAM: " +
+        money.format(quote.totals?.grandTotal || 0),
+      "",
+      "Durum: " + (quote.status || "Beklemede"),
+      "Ödeme koşulları: " + (quote.payment || "-"),
+      "Notlar: " + (quote.notes || "-"),
+      "",
+      "DURUM GEÇMİŞİ",
+      "------------------------------",
+      ...(history.length ? history : ["Henüz durum değişikliği yok."])
+    ];
+
+    alert(details.join("\n"));
+  }
+
+  function deleteQuote(id) {
+    const quote = quotes.find(function (item) {
+      return item.id === id;
+    });
+
+    if (!quote) return;
+
+    const approved = confirm(
+      quote.customer + " firmasına ait " + quote.id +
+      " numaralı teklifi silmek istediğinize emin misiniz?"
+    );
+
+    if (!approved) return;
+
+    const oldQuotes = [...quotes];
+
+    quotes = quotes.filter(function (item) {
+      return item.id !== id;
+    });
+
+    if (!saveStorage()) {
+      quotes = oldQuotes;
+      return;
+    }
+
+    renderQuotes();
+    alert("Teklif silindi.");
+  }
+
+  function changeQuoteStatus(select) {
+    const id = select.dataset.id;
+    const quote = quotes.find(function (item) {
+      return item.id === id;
+    });
+
+    if (!quote) return;
+
+    const oldStatus = quote.status || "Beklemede";
+    const newStatus = select.value;
+
+    if (oldStatus === newStatus) return;
+
+    const note = prompt(
+      "Durum değişikliği için açıklama yazabilirsiniz. (İsteğe bağlı)"
+    );
+
+    if (note === null) {
+      select.value = oldStatus;
+      return;
+    }
+
+    const oldQuotes = [...quotes];
+
+    quote.status = newStatus;
+
+    if (!Array.isArray(quote.history)) {
+      quote.history = [];
+    }
+
+    quote.history.push({
+      status: newStatus,
+      note: note.trim(),
+      date: new Date().toISOString(),
+      by: "Yönetici"
+    });
+
+    quote.updatedAt = new Date().toISOString();
+
+    if (!saveStorage()) {
+      quotes = oldQuotes;
+      renderQuotes();
+      return;
+    }
+
+    renderQuotes();
   }
 
   function renderQuotes() {
@@ -350,37 +645,89 @@ document.addEventListener("DOMContentLoaded", function () {
 
     quotes.forEach(function (quote) {
       const card = document.createElement("div");
+
       card.style.cssText =
-        "padding:16px 0;border-top:1px solid #E5EAF1;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;";
+        "padding:18px 0;border-top:1px solid #E5EAF1;" +
+        "display:flex;justify-content:space-between;" +
+        "align-items:center;gap:15px;flex-wrap:wrap;";
 
       const info = document.createElement("div");
+
       const title = document.createElement("strong");
-      title.textContent = quote.customer;
+      title.textContent = quote.customer || "İsimsiz müşteri";
 
       const detail = document.createElement("p");
       detail.className = "muted";
       detail.style.marginTop = "6px";
       detail.textContent =
         quote.id + " · " + (quote.date || "") +
-        " · " + quote.items.length + " kalem";
+        " · " + (quote.items || []).length + " kalem";
 
       info.append(title, detail);
 
-      const amount = document.createElement("div");
-      amount.style.cssText = "text-align:right;";
+      const actions = document.createElement("div");
+
+      actions.style.cssText =
+        "display:flex;align-items:center;gap:8px;flex-wrap:wrap;";
 
       const total = document.createElement("strong");
-      total.textContent = money.format(quote.totals.grandTotal);
+      total.textContent = money.format(
+        quote.totals?.grandTotal || 0
+      );
 
-      const status = document.createElement("p");
-      status.className = "muted";
-      status.style.marginTop = "6px";
-      status.textContent = quote.status;
+      const statusSelect = document.createElement("select");
+      statusSelect.dataset.action = "status";
+      statusSelect.dataset.id = quote.id;
+      statusSelect.style.cssText =
+        "padding:8px;border:1px solid #E5EAF1;" +
+        "border-radius:7px;background:#fff;";
 
-      amount.append(total, status);
-      card.append(info, amount);
+      statuses.forEach(function (status) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        statusSelect.appendChild(option);
+      });
+
+      statusSelect.value = statuses.includes(quote.status)
+        ? quote.status
+        : "Beklemede";
+
+      const viewButton = createActionButton("Görüntüle", "view");
+      const editButton = createActionButton("Düzenle", "edit");
+      const deleteButton = createActionButton("Sil", "delete");
+
+      [viewButton, editButton, deleteButton].forEach(
+        function (button) {
+          button.dataset.id = quote.id;
+        }
+      );
+
+      actions.append(
+        total,
+        statusSelect,
+        viewButton,
+        editButton,
+        deleteButton
+      );
+
+      card.append(info, actions);
       records.appendChild(card);
     });
+  }
+
+  function createActionButton(label, action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.dataset.action = action;
+
+    button.style.cssText =
+      "padding:8px 11px;border:1px solid #E5EAF1;" +
+      "border-radius:7px;background:#fff;color:#14243D;" +
+      "cursor:pointer;font-size:13px;";
+
+    return button;
   }
 
   if (newQuoteButton) {
@@ -396,12 +743,32 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (addRowButton) {
-    addRowButton.addEventListener("click", addQuoteRow);
+    addRowButton.addEventListener("click", function () {
+      addQuoteRow();
+    });
   }
 
   if (saveQuoteButton) {
     saveQuoteButton.addEventListener("click", saveQuote);
   }
+
+  quoteList.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const id = button.dataset.id;
+    const action = button.dataset.action;
+
+    if (action === "view") viewQuote(id);
+    if (action === "edit") editQuote(id);
+    if (action === "delete") deleteQuote(id);
+  });
+
+  quoteList.addEventListener("change", function (event) {
+    if (event.target.matches('select[data-action="status"]')) {
+      changeQuoteStatus(event.target);
+    }
+  });
 
   itemsContainer.addEventListener("click", function (event) {
     if (event.target.classList.contains("remove-item")) {
@@ -437,9 +804,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  itemsContainer.addEventListener("input", function () {
-    calculateTotals();
-  });
+  itemsContainer.addEventListener("input", calculateTotals);
 
   document.getElementById("quote-discount").addEventListener(
     "input",
