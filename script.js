@@ -1,11 +1,11 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const menuButtons = document.querySelectorAll(".sidebar button[data-page]");
+  const menuButtons = document.querySelectorAll(".menu-item[data-page]");
   const pages = document.querySelectorAll(".page");
 
   function showPage(pageId) {
-    const targetPage = document.getElementById(pageId);
+    const target = document.getElementById(pageId);
 
-    if (!targetPage || !targetPage.classList.contains("page")) {
+    if (!target || !target.classList.contains("page")) {
       return;
     }
 
@@ -32,12 +32,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const pageLinks = document.querySelectorAll("[data-open-page]");
-
-  pageLinks.forEach(function (element) {
-    element.addEventListener("click", function () {
-      showPage(element.dataset.openPage);
+  document.querySelectorAll("[data-go]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      showPage(button.dataset.go);
     });
   });
-});
 
+  const newQuoteButton = document.getElementById("new-quote");
+
+  if (newQuoteButton) {
+    newQuoteButton.addEventListener("click", function () {
+      alert("Teklif oluşturma ekranını bir sonraki aşamada hazırlayacağız.");
+    });
+  }
+});
