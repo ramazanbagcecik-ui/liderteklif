@@ -1,1 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14243D">
+  <title>LiderTeklif | İş Yönetim Sistemi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">LT</div>
+      <div>
+        <strong>LiderTeklif</strong>
+        <small>İş Yönetim Sistemi</small>
+      </div>
+    </div>
+
+    <div class="company">
+      <span class="company-dot"></span>
+      Lider Grup
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="menu-label">ANA MENÜ</div>
+
+    <button class="menu-item active" data-page="dashboard">
+      ▦ <span>Genel Bakış</span>
+    </button>
+
+    <button class="menu-item" data-page="quotes">
+      ▤ <span>Teklifler</span>
+    </button>
+
+    <button class="menu-item" data-page="customers">
+      ♙ <span>Müşteriler</span>
+    </button>
+
+    <button class="menu-item" data-page="products">
+      ▣ <span>Ürün ve Hizmetler</span>
+    </button>
+
+    <div class="menu-label">YÖNETİM</div>
+
+    <button class="menu-item" data-page="employees">
+      ♧ <span>Çalışanlar ve Yetkiler</span>
+    </button>
+
+    <button class="menu-item" data-page="reports">
+      ▥ <span>Raporlar</span>
+    </button>
+
+    <div class="menu-label">ARAÇLAR</div>
+
+    <button class="menu-item" data-page="excel">
+      ▤ <span>Excel İşlemleri</span>
+    </button>
+
+    <button class="menu-item" data-page="pdf">
+      ▧ <span>PDF İşlemleri</span>
+    </button>
+
+    <button class="menu-item" data-page="settings">
+      ⚙ <span>Ayarlar</span>
+    </button>
+
+    <div class="sidebar-bottom">
+      <div class="user-avatar">LG</div>
+      <div>
+        <strong>Lider Grup</strong>
+        <small>Yönetici hesabı</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <section class="page active" id="dashboard">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">LİDER GRUP YÖNETİM PANELİ</p>
+          <h1>Genel Bakış</h1>
+          <p class="muted">İşletmenizin genel durumuna hoş geldiniz.</p>
+        </div>
+
+        <button class="primary-button" data-go="quotes">
+          ＋ Yeni Teklif
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Toplam Teklif</span>
+          <strong>0</strong>
+          <small>Toplam kayıt</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Onaylanan Teklif</span>
+          <strong>0</strong>
+          <small>Onaylanmış teklifler</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Bekleyen Teklif</span>
+          <strong>0</strong>
+          <small>Yanıt bekleyen teklifler</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Kayıtlı Müşteri</span>
+          <strong>0</strong>
+          <small>Toplam müşteri</small>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-heading">
+          <div>
+            <h2>Son Teklifler</h2>
+            <p class="muted">Son işlemleriniz</p>
+          </div>
+
+          <button class="text-button" data-go="quotes">
+            Tümünü Gör →
+          </button>
+        </div>
+
+        <div class="empty-state">
+          <div class="empty-icon">▤</div>
+          <h3>Henüz teklif bulunmuyor</h3>
+          <p>Oluşturduğunuz teklifler burada görüntülenecek.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="quotes">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">SATIŞ YÖNETİMİ</p>
+          <h1>Teklifler</h1>
+          <p class="muted">Tekliflerinizi oluşturun ve takip edin.</p>
+        </div>
+        <button class="primary-button" id="new-quote">＋ Yeni Teklif</button>
+      </div>
+
+      <div class="content-card">
+        <div class="empty-state">
+          <div class="empty-icon">▤</div>
+          <h3>Henüz teklif bulunmuyor</h3>
+          <p>Teklifleriniz burada listelenecek.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="customers">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">MÜŞTERİ YÖNETİMİ</p>
+          <h1>Müşteriler</h1>
+          <p class="muted">Müşteri kayıtlarınızı yönetin.</p>
+        </div>
+        <button class="primary-button">＋ Yeni Müşteri</button>
+      </div>
+
+      <div class="content-card">
+        <div class="empty-state">
+          <h3>Müşteri kayıtları</h3>
+          <p>Müşteri bilgileri burada görüntülenecek.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="products">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">ÜRÜN KATALOĞU</p>
+          <h1>Ürün ve Hizmetler</h1>
+          <p class="muted">Ürünlerinizi ve hizmetlerinizi yönetin.</p>
+        </div>
+        <button class="primary-button">＋ Yeni Ürün</button>
+      </div>
+
+      <div class="content-card">
+        <div class="empty-state">
+          <h3>Ürün kataloğu</h3>
+          <p>Ürün ve hizmet kayıtlarınız burada olacak.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="employees">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">EKİP YÖNETİMİ</p>
+          <h1>Çalışanlar ve Yetkiler</h1>
+          <p class="muted">Kullanıcıları ve erişim izinlerini yönetin.</p>
+        </div>
+        <button class="primary-button">＋ Çalışan Ekle</button>
+      </div>
+
+      <div class="content-card">
+        <div class="empty-state">
+          <h3>Çalışan yönetimi</h3>
+          <p>Çalışan hesapları burada görüntülenecek.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="reports">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">İŞLETME ANALİZİ</p>
+          <h1>Raporlar</h1>
+          <p class="muted">Teklif ve satış performansınızı inceleyin.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="empty-state">
+          <h3>Rapor merkezi</h3>
+          <p>İstatistikler ve grafikler burada olacak.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="excel">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">DOSYA ARAÇLARI</p>
+          <h1>Excel İşlemleri</h1>
+          <p class="muted">Tablolarınızı içe ve dışa aktarın.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="empty-state">
+          <h3>Excel araçları</h3>
+          <p>Excel işlemleri burada olacak.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="pdf">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">DOSYA ARAÇLARI</p>
+          <h1>PDF İşlemleri</h1>
+          <p class="muted">PDF belgelerinizi yönetin.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="empty-state">
+          <h3>PDF araçları</h3>
+          <p>PDF işlemleri burada olacak.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">SİSTEM</p>
+          <h1>Ayarlar</h1>
+          <p class="muted">Program ve firma ayarlarını yönetin.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="empty-state">
+          <h3>Program ayarları</h3>
+          <p>Firma bilgileri ve uygulama ayarları burada olacak.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
 
