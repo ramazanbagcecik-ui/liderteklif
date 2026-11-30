@@ -224,17 +224,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Firma logosunu sol üst menüde de güncelle
-    updateCompanyHeader();
+updateCompanyHeader();
+}
+
+function updateCompanyHeader() {
+  const headerLogo = document.getElementById("app-brand-logo-image");
+  const fallback = document.getElementById("app-brand-fallback");
+
+  if (!headerLogo || !fallback) return;
+
+  if (company.logo) {
+    headerLogo.src = company.logo;
+    headerLogo.hidden = false;
+    fallback.hidden = true;
+  } else {
+    headerLogo.removeAttribute("src");
+    headerLogo.hidden = true;
+    fallback.textContent = company.name || "Firma Adı";
+    fallback.hidden = false;
   }
-
-  function updateCompanyHeader() {
-    const companyLabel = document.querySelector(".topbar-company strong");
-    const headerLogo = document.getElementById("app-brand-logo-image");
-    const fallback = document.getElementById("app-brand-fallback");
-
-    if (companyLabel) {
-      companyLabel.textContent = company.name || "Firma Adı";
-    }
+}
 
     if (headerLogo && fallback) {
       if (company.logo) {
