@@ -4,12 +4,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const quoteForm = document.getElementById("quote-form");
   const quoteList = document.getElementById("quote-list");
+  const quoteDetail = document.getElementById("quote-detail");
+  const detailContent = document.getElementById("quote-detail-content");
+
   const newQuoteButton = document.getElementById("new-quote");
   const closeQuoteButton = document.getElementById("close-quote");
   const cancelQuoteButton = document.getElementById("cancel-quote");
   const addRowButton = document.getElementById("add-quote-row");
   const itemsContainer = document.getElementById("quote-items");
   const saveQuoteButton = document.getElementById("save-quote");
+
+  const backToQuotesButton = document.getElementById("back-to-quotes");
+  const editDetailButton = document.getElementById("quote-edit");
+  const printButton = document.getElementById("quote-print");
+  const whatsappButton = document.getElementById("quote-whatsapp");
 
   const money = new Intl.NumberFormat("tr-TR", {
     style: "currency",
@@ -26,14 +34,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let quotes = [];
   let editingQuoteId = null;
+  let currentDetailQuoteId = null;
 
+  // KAYITLARI YÜKLE
   try {
     const stored = JSON.parse(
       localStorage.getItem("liderteklif_quotes")
     );
+
     quotes = Array.isArray(stored) ? stored : [];
   } catch (error) {
     quotes = [];
+  }
+
+  function cloneQuotes() {
+    return JSON.parse(JSON.stringify(quotes));
   }
 
   function saveStorage() {
@@ -58,8 +73,43 @@ document.addEventListener("DOMContentLoaded", function () {
     return year + "-" + month + "-" + day;
   }
 
+  function formatDate(value) {
+    if (!value) return "-";
+
+    const date = new Date(value + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) return value;
+
+    return date.toLocaleDateString("tr-TR");
+  }
+
+  function formatDateTime(value) {
+    if (!value) return "-";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "-";
+
+    return date.toLocaleString("tr-TR");
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (char) {
+      const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      };
+
+      return entities[char];
+    });
+  }
+
   function showPage(pageId) {
     const target = document.getElementById(pageId);
+
     if (!target || !target.classList.contains("page")) return;
 
     pages.forEach(function (page) {
@@ -93,6 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return "LT-" + date + "-" + String(Date.now()).slice(-5);
   }
 
+  // TEKLİF FORMU
   function resetQuoteForm() {
     document.getElementById("quote-number").value = createQuoteNumber();
     document.getElementById("quote-date").value = localDate();
@@ -115,9 +166,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function openQuoteForm() {
     editingQuoteId = null;
+    currentDetailQuoteId = null;
+
     resetQuoteForm();
 
     quoteList.hidden = true;
+    quoteDetail.hidden = true;
     quoteForm.hidden = false;
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -125,9 +179,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function closeQuoteForm() {
     editingQuoteId = null;
+
     quoteForm.hidden = true;
+    quoteDetail.hidden = true;
     quoteList.hidden = false;
+
     renderQuotes();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function addQuoteRow(item) {
@@ -225,7 +284,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function getNumber(value) {
     const number = Number(value);
-    return Number.isFinite(number) && number > 0 ? number : 0;
+
+    return Number.isFinite(number) && number > 0
+      ? number
+      : 0;
   }
 
   function calculateTotals() {
@@ -277,6 +339,7 @@ document.addEventListener("DOMContentLoaded", function () {
         : 0;
 
       const discountedLine = item.lineTotal - discount * share;
+
       vatTotal += discountedLine * item.vatRate / 100;
     });
 
@@ -325,6 +388,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // TEKLİF KAYDETME
   function saveQuote() {
     const customer =
       document.getElementById("quote-customer").value.trim();
@@ -409,7 +473,7 @@ document.addEventListener("DOMContentLoaded", function () {
       history
     };
 
-    const oldQuotes = [...quotes];
+    const oldQuotes = cloneQuotes();
 
     if (existingIndex >= 0) {
       quotes[existingIndex] = quote;
@@ -431,6 +495,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
   }
 
+  // TEKLİF DÜZENLEME
   function editQuote(id) {
     const quote = quotes.find(function (item) {
       return item.id === id;
@@ -439,6 +504,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!quote) return;
 
     editingQuoteId = id;
+    currentDetailQuoteId = null;
 
     document.getElementById("quote-number").value = quote.id;
     document.getElementById("quote-date").value =
@@ -479,11 +545,13 @@ document.addEventListener("DOMContentLoaded", function () {
     calculateTotals();
 
     quoteList.hidden = true;
+    quoteDetail.hidden = true;
     quoteForm.hidden = false;
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // TEKLİF DETAY EKRANI
   function viewQuote(id) {
     const quote = quotes.find(function (item) {
       return item.id === id;
@@ -491,57 +559,221 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!quote) return;
 
-    const lines = (quote.items || []).map(function (item, index) {
-      return (
-        (index + 1) + ". " + item.name +
-        " | " + item.quantity + " " + item.unit +
-        " | " + money.format(item.price) +
-        " | KDV %" + item.vat
-      );
-    });
+    currentDetailQuoteId = id;
 
-    const history = Array.isArray(quote.history)
-      ? quote.history.map(function (entry) {
-          const date = new Date(entry.date).toLocaleString("tr-TR");
-          return date + " - " + entry.status +
-            (entry.note ? " - " + entry.note : "");
-        })
+    const items = Array.isArray(quote.items)
+      ? quote.items
       : [];
 
-    const details = [
-      "TEKLİF DETAYI",
-      "------------------------------",
-      "Teklif No: " + quote.id,
-      "Tarih: " + (quote.date || ""),
-      "Müşteri: " + quote.customer,
-      "Yetkili: " + (quote.contact || "-"),
-      "Telefon: " + (quote.phone || "-"),
-      "E-posta: " + (quote.email || "-"),
-      "Proje: " + (quote.project || "-"),
-      "Geçerlilik: " + (quote.validity || "-"),
-      "",
-      "ÜRÜN VE HİZMETLER",
-      "------------------------------",
-      ...lines,
-      "",
-      "Ara toplam: " + money.format(quote.totals?.subtotal || 0),
-      "İndirim: " + money.format(quote.totals?.discount || 0),
-      "KDV: " + money.format(quote.totals?.vatTotal || 0),
-      "GENEL TOPLAM: " +
-        money.format(quote.totals?.grandTotal || 0),
-      "",
-      "Durum: " + (quote.status || "Beklemede"),
-      "Ödeme koşulları: " + (quote.payment || "-"),
-      "Notlar: " + (quote.notes || "-"),
-      "",
-      "DURUM GEÇMİŞİ",
-      "------------------------------",
-      ...(history.length ? history : ["Henüz durum değişikliği yok."])
-    ];
+    const totals = quote.totals || calculateQuoteTotals(quote);
 
-    alert(details.join("\n"));
+    const itemRows = items.map(function (item, index) {
+      const quantity = Number(item.quantity) || 0;
+      const price = Number(item.price) || 0;
+      const lineTotal = quantity * price;
+
+      return `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${escapeHTML(item.name || "-")}</td>
+          <td>${escapeHTML(quantity)} ${escapeHTML(item.unit || "")}</td>
+          <td>${money.format(price)}</td>
+          <td>%${escapeHTML(item.vat ?? 0)}</td>
+          <td>${money.format(lineTotal)}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const history = Array.isArray(quote.history)
+      ? quote.history
+      : [];
+
+    const historyHTML = history.length
+      ? history.slice().reverse().map(function (entry) {
+          return `
+            <div class="quote-history-entry">
+              <strong>${escapeHTML(entry.status || "Durum güncellendi")}</strong>
+              <p>${escapeHTML(formatDateTime(entry.date))} · ${escapeHTML(entry.by || "Yönetici")}</p>
+              ${entry.note
+                ? `<p>${escapeHTML(entry.note)}</p>`
+                : ""}
+            </div>
+          `;
+        }).join("")
+      : `<p class="muted">Henüz durum değişikliği kaydı bulunmuyor.</p>`;
+
+    detailContent.innerHTML = `
+      <div class="quote-paper">
+
+        <div class="quote-paper-header">
+          <div class="quote-company-brand">
+            <div class="quote-company-logo">LT</div>
+            <div>
+              <h2>Lider Grup</h2>
+              <p>LiderTeklif İş Yönetim Sistemi</p>
+            </div>
+          </div>
+
+          <div class="quote-paper-title">
+            <h1>FİYAT TEKLİFİ</h1>
+            <p>Teklif No: ${escapeHTML(quote.id)}</p>
+            <p>Tarih: ${escapeHTML(formatDate(quote.date))}</p>
+          </div>
+        </div>
+
+        <div class="quote-detail-meta">
+          <div class="quote-detail-section">
+            <h3>MÜŞTERİ BİLGİLERİ</h3>
+            <div class="quote-detail-line">
+              <span>Firma / Müşteri</span>
+              <strong>${escapeHTML(quote.customer || "-")}</strong>
+            </div>
+            <div class="quote-detail-line">
+              <span>Yetkili kişi</span>
+              <strong>${escapeHTML(quote.contact || "-")}</strong>
+            </div>
+            <div class="quote-detail-line">
+              <span>Telefon</span>
+              <strong>${escapeHTML(quote.phone || "-")}</strong>
+            </div>
+            <div class="quote-detail-line">
+              <span>E-posta</span>
+              <strong>${escapeHTML(quote.email || "-")}</strong>
+            </div>
+          </div>
+
+          <div class="quote-detail-section">
+            <h3>TEKLİF BİLGİLERİ</h3>
+            <div class="quote-detail-line">
+              <span>Proje adı</span>
+              <strong>${escapeHTML(quote.project || "-")}</strong>
+            </div>
+            <div class="quote-detail-line">
+              <span>Geçerlilik</span>
+              <strong>${escapeHTML(quote.validity || "-")}</strong>
+            </div>
+            <div class="quote-detail-line">
+              <span>Ödeme koşulu</span>
+              <strong>${escapeHTML(quote.payment || "-")}</strong>
+            </div>
+            <div class="quote-detail-line">
+              <span>Durum</span>
+              <strong><span class="quote-status-badge">${escapeHTML(quote.status || "Beklemede")}</span></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-detail-section">
+          <h3>ÜRÜN VE HİZMET KALEMLERİ</h3>
+        </div>
+
+        <div class="quote-detail-table-wrap">
+          <table class="quote-detail-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Ürün / Hizmet</th>
+                <th>Miktar</th>
+                <th>Birim Fiyat</th>
+                <th>KDV</th>
+                <th>Toplam</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${itemRows || `<tr><td colspan="6">Ürün veya hizmet kaydı bulunmuyor.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="quote-detail-totals">
+          <div>
+            <span>Ara toplam</span>
+            <strong>${money.format(totals.subtotal || 0)}</strong>
+          </div>
+          <div>
+            <span>İndirim</span>
+            <strong>${money.format(totals.discount || 0)}</strong>
+          </div>
+          <div>
+            <span>KDV toplamı</span>
+            <strong>${money.format(totals.vatTotal || 0)}</strong>
+          </div>
+          <div class="final-total">
+            <span>GENEL TOPLAM</span>
+            <strong>${money.format(totals.grandTotal || 0)}</strong>
+          </div>
+        </div>
+
+        ${quote.notes
+          ? `
+            <div class="quote-detail-notes">
+              <h3>TEKLİF NOTLARI</h3>
+              <p>${escapeHTML(quote.notes)}</p>
+            </div>
+          `
+          : ""}
+
+        <div class="quote-history">
+          <h3>TEKLİF DURUM GEÇMİŞİ</h3>
+          ${historyHTML}
+        </div>
+
+        <div class="quote-detail-footer">
+          Bu teklif LiderTeklif İş Yönetim Sistemi üzerinden oluşturulmuştur.
+        </div>
+      </div>
+    `;
+
+    quoteList.hidden = true;
+    quoteForm.hidden = true;
+    quoteDetail.hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function calculateQuoteTotals(quote) {
+    let subtotal = 0;
+    let vatTotal = 0;
+
+    const items = Array.isArray(quote.items)
+      ? quote.items
+      : [];
+
+    items.forEach(function (item) {
+      const line = (Number(item.quantity) || 0) *
+        (Number(item.price) || 0);
+
+      subtotal += line;
+    });
+
+    const discountValue = Number(quote.discountValue) || 0;
+
+    let discount = quote.discountType === "percent"
+      ? subtotal * Math.min(discountValue, 100) / 100
+      : discountValue;
+
+    discount = Math.min(discount, subtotal);
+
+    items.forEach(function (item) {
+      const line = (Number(item.quantity) || 0) *
+        (Number(item.price) || 0);
+
+      const share = subtotal > 0 ? line / subtotal : 0;
+      const discountedLine = line - discount * share;
+      const vat = Number(item.vat) || 0;
+
+      vatTotal += discountedLine * vat / 100;
+    });
+
+    return {
+      subtotal,
+      discount,
+      vatTotal,
+      grandTotal: subtotal - discount + vatTotal
+    };
+  }
+
+  // TEKLİF SİLME
   function deleteQuote(id) {
     const quote = quotes.find(function (item) {
       return item.id === id;
@@ -556,7 +788,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!approved) return;
 
-    const oldQuotes = [...quotes];
+    const oldQuotes = cloneQuotes();
 
     quotes = quotes.filter(function (item) {
       return item.id !== id;
@@ -571,8 +803,10 @@ document.addEventListener("DOMContentLoaded", function () {
     alert("Teklif silindi.");
   }
 
+  // TEKLİF DURUMU DEĞİŞTİRME
   function changeQuoteStatus(select) {
     const id = select.dataset.id;
+
     const quote = quotes.find(function (item) {
       return item.id === id;
     });
@@ -593,7 +827,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    const oldQuotes = [...quotes];
+    const oldQuotes = cloneQuotes();
 
     quote.status = newStatus;
 
@@ -619,6 +853,7 @@ document.addEventListener("DOMContentLoaded", function () {
     renderQuotes();
   }
 
+  // TEKLİF LİSTESİ
   function renderQuotes() {
     if (!quotes.length) {
       quoteList.innerHTML = `
@@ -628,6 +863,8 @@ document.addEventListener("DOMContentLoaded", function () {
           <p>Yeni teklif oluşturduğunuzda burada listelenecek.</p>
         </div>
       `;
+
+      updateDashboard();
       return;
     }
 
@@ -645,20 +882,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     quotes.forEach(function (quote) {
       const card = document.createElement("div");
-
-      card.style.cssText =
-        "padding:18px 0;border-top:1px solid #E5EAF1;" +
-        "display:flex;justify-content:space-between;" +
-        "align-items:center;gap:15px;flex-wrap:wrap;";
+      card.className = "quote-record-card";
 
       const info = document.createElement("div");
+      info.className = "quote-record-info";
 
       const title = document.createElement("strong");
       title.textContent = quote.customer || "İsimsiz müşteri";
 
       const detail = document.createElement("p");
       detail.className = "muted";
-      detail.style.marginTop = "6px";
       detail.textContent =
         quote.id + " · " + (quote.date || "") +
         " · " + (quote.items || []).length + " kalem";
@@ -666,21 +899,18 @@ document.addEventListener("DOMContentLoaded", function () {
       info.append(title, detail);
 
       const actions = document.createElement("div");
-
-      actions.style.cssText =
-        "display:flex;align-items:center;gap:8px;flex-wrap:wrap;";
+      actions.className = "quote-record-actions";
 
       const total = document.createElement("strong");
       total.textContent = money.format(
-        quote.totals?.grandTotal || 0
+        quote.totals?.grandTotal ??
+        calculateQuoteTotals(quote).grandTotal
       );
 
       const statusSelect = document.createElement("select");
       statusSelect.dataset.action = "status";
       statusSelect.dataset.id = quote.id;
-      statusSelect.style.cssText =
-        "padding:8px;border:1px solid #E5EAF1;" +
-        "border-radius:7px;background:#fff;";
+      statusSelect.setAttribute("aria-label", "Teklif durumunu değiştir");
 
       statuses.forEach(function (status) {
         const option = document.createElement("option");
@@ -714,22 +944,96 @@ document.addEventListener("DOMContentLoaded", function () {
       card.append(info, actions);
       records.appendChild(card);
     });
+
+    updateDashboard();
   }
 
   function createActionButton(label, action) {
     const button = document.createElement("button");
+
     button.type = "button";
     button.textContent = label;
     button.dataset.action = action;
-
-    button.style.cssText =
-      "padding:8px 11px;border:1px solid #E5EAF1;" +
-      "border-radius:7px;background:#fff;color:#14243D;" +
-      "cursor:pointer;font-size:13px;";
+    button.className = "quote-action-button";
 
     return button;
   }
 
+  // GENEL BAKIŞ İSTATİSTİKLERİ
+  function updateDashboard() {
+    const statCards = document.querySelectorAll(
+      "#dashboard .stats-grid .stat-card strong"
+    );
+
+    if (statCards.length >= 4) {
+      const approved = quotes.filter(function (quote) {
+        return quote.status === "Onaylandı";
+      }).length;
+
+      const pending = quotes.filter(function (quote) {
+        return !quote.status ||
+          quote.status === "Beklemede" ||
+          quote.status === "Görüşülüyor";
+      }).length;
+
+      const customers = new Set(
+        quotes.map(function (quote) {
+          return (quote.customer || "").trim().toLowerCase();
+        }).filter(Boolean)
+      ).size;
+
+      statCards[0].textContent = quotes.length;
+      statCards[1].textContent = approved;
+      statCards[2].textContent = pending;
+      statCards[3].textContent = customers;
+    }
+  }
+
+  // WHATSAPP PAYLAŞIMI
+  function shareQuoteWhatsApp() {
+    const quote = quotes.find(function (item) {
+      return item.id === currentDetailQuoteId;
+    });
+
+    if (!quote) return;
+
+    const totals = quote.totals || calculateQuoteTotals(quote);
+
+    const lines = [
+      "Merhaba " + (quote.contact || quote.customer || ""),
+      "",
+      "Lider Grup tarafından hazırlanan fiyat teklifimiz aşağıdadır.",
+      "Teklif No: " + quote.id,
+      "Tarih: " + formatDate(quote.date),
+      "Proje: " + (quote.project || "-"),
+      "Genel Toplam: " + money.format(totals.grandTotal || 0),
+      "Teklif Geçerliliği: " + (quote.validity || "-"),
+      "",
+      "Teklif detaylarını incelemek için bizimle iletişime geçebilirsiniz.",
+      "İyi çalışmalar dileriz.",
+      "Lider Grup"
+    ];
+
+    const message = encodeURIComponent(lines.join("\n"));
+
+    let phone = String(quote.phone || "").replace(/\D/g, "");
+
+    if (phone.startsWith("00")) {
+      phone = phone.slice(2);
+    } else if (phone.startsWith("0")) {
+      phone = "9" + phone;
+    } else if (phone.length === 10) {
+      phone = "90" + phone;
+    }
+
+    const url = phone
+      ? "https://wa.me/" + phone + "?text=" + message
+      : "https://wa.me/?text=" + message;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  // OLAYLAR
   if (newQuoteButton) {
     newQuoteButton.addEventListener("click", openQuoteForm);
   }
@@ -750,6 +1054,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (saveQuoteButton) {
     saveQuoteButton.addEventListener("click", saveQuote);
+  }
+
+  if (backToQuotesButton) {
+    backToQuotesButton.addEventListener("click", function () {
+      currentDetailQuoteId = null;
+      quoteDetail.hidden = true;
+      quoteList.hidden = false;
+      renderQuotes();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  if (editDetailButton) {
+    editDetailButton.addEventListener("click", function () {
+      if (currentDetailQuoteId) {
+        editQuote(currentDetailQuoteId);
+      }
+    });
+  }
+
+  if (printButton) {
+    printButton.addEventListener("click", function () {
+      window.print();
+    });
+  }
+
+  if (whatsappButton) {
+    whatsappButton.addEventListener("click", shareQuoteWhatsApp);
   }
 
   quoteList.addEventListener("click", function (event) {
