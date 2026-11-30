@@ -10,13 +10,9 @@
   --radius: 12px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -26,16 +22,8 @@ body {
   font-size: 14px;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
 
 button:focus-visible,
 input:focus-visible,
@@ -45,9 +33,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
 /* ÜST MENÜ */
 
@@ -200,9 +186,7 @@ textarea:focus-visible {
   margin: 0 auto;
 }
 
-.page.active {
-  display: block;
-}
+.page.active { display: block; }
 
 .page-heading {
   display: flex;
@@ -259,9 +243,7 @@ textarea:focus-visible {
   color: var(--text);
 }
 
-.secondary-button:hover {
-  background: #E1E8F1;
-}
+.secondary-button:hover { background: #E1E8F1; }
 
 .text-button {
   border: 0;
@@ -288,9 +270,7 @@ textarea:focus-visible {
   box-shadow: var(--shadow);
 }
 
-.stat-card {
-  padding: 21px;
-}
+.stat-card { padding: 21px; }
 
 .stat-card span {
   display: block;
@@ -329,9 +309,7 @@ textarea:focus-visible {
   margin: 0 0 6px;
 }
 
-.card-heading p {
-  font-size: 12px;
-}
+.card-heading p { font-size: 12px; }
 
 /* BOŞ EKRANLAR */
 
@@ -403,14 +381,10 @@ textarea:focus-visible {
 
 .form-field input:focus,
 .form-field select:focus,
-.form-field textarea:focus {
-  border-color: var(--blue);
-}
+.form-field textarea:focus { border-color: var(--blue); }
 
 .form-field input::placeholder,
-.form-field textarea::placeholder {
-  color: #AAB4C1;
-}
+.form-field textarea::placeholder { color: #AAB4C1; }
 
 .form-field input[readonly] {
   background: #F5F7FA;
@@ -442,13 +416,8 @@ textarea:focus-visible {
   border-radius: 9px;
 }
 
-.quote-item-row .form-field {
-  margin-bottom: 0;
-}
-
-.quote-item-row .form-field label {
-  font-size: 11px;
-}
+.quote-item-row .form-field { margin-bottom: 0; }
+.quote-item-row .form-field label { font-size: 11px; }
 
 .quote-item-row input,
 .quote-item-row select {
@@ -471,9 +440,7 @@ textarea:focus-visible {
   font-size: 21px;
 }
 
-.remove-item:hover {
-  background: #FFE0E0;
-}
+.remove-item:hover { background: #FFE0E0; }
 
 /* TEKLİF TOPLAMI */
 
@@ -526,9 +493,7 @@ textarea:focus-visible {
 
 /* TEKLİF LİSTE KARTLARI */
 
-.quote-records {
-  width: 100%;
-}
+.quote-records { width: 100%; }
 
 .quote-record-card {
   padding: 18px 0;
@@ -540,9 +505,7 @@ textarea:focus-visible {
   flex-wrap: wrap;
 }
 
-.quote-record-info {
-  min-width: 180px;
-}
+.quote-record-info { min-width: 180px; }
 
 .quote-record-info strong {
   color: var(--navy);
@@ -587,9 +550,7 @@ textarea:focus-visible {
 
 /* TEKLİF DETAY EKRANI */
 
-.quote-detail-card {
-  padding: 26px;
-}
+.quote-detail-card { padding: 26px; }
 
 .quote-detail-toolbar {
   display: flex;
@@ -606,6 +567,42 @@ textarea:focus-visible {
   display: flex;
   gap: 9px;
   flex-wrap: wrap;
+}
+
+/* DETAY BUTON RENKLERİ */
+
+#quote-whatsapp {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #25D366 !important;
+  box-shadow: 0 3px 9px rgba(37, 211, 102, 0.18);
+}
+
+#quote-whatsapp:hover {
+  background: #1DA851 !important;
+  border-color: #1DA851 !important;
+}
+
+#quote-print {
+  background: #EAF2FF !important;
+  color: #14243D !important;
+  border: 1px solid #D5E3F7 !important;
+}
+
+#quote-print:hover {
+  background: #DCE9FA !important;
+}
+
+#quote-edit {
+  background: #1677E8 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #1677E8 !important;
+  box-shadow: 0 3px 9px rgba(22, 119, 232, 0.16);
+}
+
+#quote-edit:hover {
+  background: #1266C7 !important;
+  border-color: #1266C7 !important;
 }
 
 .quote-paper {
@@ -657,9 +654,7 @@ textarea:focus-visible {
   margin: 0;
 }
 
-.quote-paper-title {
-  text-align: right;
-}
+.quote-paper-title { text-align: right; }
 
 .quote-paper-title h1 {
   color: var(--navy);
@@ -734,9 +729,7 @@ textarea:focus-visible {
 }
 
 .quote-detail-table th:last-child,
-.quote-detail-table td:last-child {
-  text-align: right;
-}
+.quote-detail-table td:last-child { text-align: right; }
 
 .quote-detail-totals {
   width: min(100%, 360px);
@@ -752,9 +745,7 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
-.quote-detail-totals strong {
-  color: var(--navy);
-}
+.quote-detail-totals strong { color: var(--navy); }
 
 .quote-detail-totals .final-total {
   border-top: 2px solid var(--navy);
@@ -846,9 +837,7 @@ textarea:focus-visible {
 /* TABLET */
 
 @media (max-width: 1100px) {
-  .sidebar {
-    width: 210px;
-  }
+  .sidebar { width: 210px; }
 
   .main-content {
     margin-left: 210px;
@@ -856,17 +845,11 @@ textarea:focus-visible {
     padding-right: 22px;
   }
 
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .quote-item-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  .quote-item-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-  .quote-item-row .item-description {
-    grid-column: span 2;
-  }
+  .quote-item-row .item-description { grid-column: span 2; }
 
   .remove-item {
     grid-column: 3;
@@ -887,13 +870,8 @@ textarea:focus-visible {
     height: 36px;
   }
 
-  .brand strong {
-    font-size: 14px;
-  }
-
-  .company {
-    font-size: 12px;
-  }
+  .brand strong { font-size: 14px; }
+  .company { font-size: 12px; }
 
   .sidebar {
     position: fixed;
@@ -912,9 +890,7 @@ textarea:focus-visible {
   }
 
   .sidebar .menu-label,
-  .sidebar-bottom {
-    display: none;
-  }
+  .sidebar-bottom { display: none; }
 
   .menu-item {
     width: auto;
@@ -936,34 +912,21 @@ textarea:focus-visible {
     margin-bottom: 20px;
   }
 
-  .page-heading h1 {
-    font-size: 23px;
-  }
+  .page-heading h1 { font-size: 23px; }
 
-  .page-heading .primary-button {
-    width: 100%;
-  }
+  .page-heading .primary-button { width: 100%; }
 
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .stat-card {
-    padding: 15px;
-  }
+  .stat-card { padding: 15px; }
+  .stat-card strong { font-size: 24px; }
 
-  .stat-card strong {
-    font-size: 24px;
-  }
+  .content-card { padding: 17px; }
 
-  .content-card {
-    padding: 17px;
-  }
-
-  .card-heading {
-    align-items: flex-start;
-  }
+  .card-heading { align-items: flex-start; }
 
   .form-grid {
     grid-template-columns: 1fr;
@@ -976,13 +939,8 @@ textarea:focus-visible {
     padding: 13px;
   }
 
-  .quote-item-row .item-description {
-    grid-column: 1 / -1;
-  }
-
-  .quote-item-row .item-total {
-    grid-column: 1 / 2;
-  }
+  .quote-item-row .item-description { grid-column: 1 / -1; }
+  .quote-item-row .item-total { grid-column: 1 / 2; }
 
   .remove-item {
     grid-column: 2;
@@ -990,21 +948,13 @@ textarea:focus-visible {
     align-self: end;
   }
 
-  .quote-summary {
-    width: 100%;
-  }
+  .quote-summary { width: 100%; }
 
-  .form-actions {
-    flex-direction: column-reverse;
-  }
+  .form-actions { flex-direction: column-reverse; }
 
-  .form-actions button {
-    width: 100%;
-  }
+  .form-actions button { width: 100%; }
 
-  .quote-detail-card {
-    padding: 13px;
-  }
+  .quote-detail-card { padding: 13px; }
 
   .quote-detail-toolbar {
     align-items: stretch;
@@ -1012,72 +962,47 @@ textarea:focus-visible {
   }
 
   .quote-detail-toolbar > button,
-  .quote-detail-actions button {
-    width: 100%;
-  }
+  .quote-detail-actions button { width: 100%; }
 
-  .quote-detail-actions {
-    flex-direction: column;
-  }
+  .quote-detail-actions { flex-direction: column; }
 
-  .quote-paper {
-    padding: 17px;
-  }
+  .quote-paper { padding: 17px; }
 
   .quote-paper-header {
     flex-direction: column;
     gap: 18px;
   }
 
-  .quote-paper-title {
-    text-align: left;
-  }
-
-  .quote-paper-title h1 {
-    font-size: 21px;
-  }
+  .quote-paper-title { text-align: left; }
+  .quote-paper-title h1 { font-size: 21px; }
 
   .quote-detail-meta {
     grid-template-columns: 1fr;
     gap: 10px;
   }
 
-  .quote-detail-line {
-    flex-wrap: wrap;
-  }
+  .quote-detail-line { flex-wrap: wrap; }
 
-  .quote-record-card {
-    align-items: flex-start;
-  }
+  .quote-record-card { align-items: flex-start; }
 
-  .quote-record-actions {
-    width: 100%;
-  }
+  .quote-record-actions { width: 100%; }
 
-  .quote-record-actions select {
-    width: 100%;
-  }
+  .quote-record-actions select { width: 100%; }
 }
 
 /* KÜÇÜK TELEFONLAR */
 
 @media (max-width: 380px) {
-  .company {
-    font-size: 11px;
-  }
+  .company { font-size: 11px; }
 
   .main-content {
     padding-left: 10px;
     padding-right: 10px;
   }
 
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
+  .stats-grid { grid-template-columns: 1fr; }
 
-  .quote-item-row {
-    grid-template-columns: 1fr 1fr;
-  }
+  .quote-item-row { grid-template-columns: 1fr 1fr; }
 }
 
 /* PDF / YAZDIRMA */
@@ -1094,14 +1019,10 @@ textarea:focus-visible {
     font-size: 11px;
   }
 
-  body * {
-    visibility: hidden !important;
-  }
+  body * { visibility: hidden !important; }
 
   #quote-detail,
-  #quote-detail * {
-    visibility: visible !important;
-  }
+  #quote-detail * { visibility: visible !important; }
 
   #quote-detail {
     display: block !important;
@@ -1116,9 +1037,7 @@ textarea:focus-visible {
     background: white !important;
   }
 
-  .quote-detail-toolbar {
-    display: none !important;
-  }
+  .quote-detail-toolbar { display: none !important; }
 
   .quote-paper {
     max-width: none;
@@ -1128,13 +1047,8 @@ textarea:focus-visible {
     box-shadow: none;
   }
 
-  .quote-detail-table-wrap {
-    overflow: visible;
-  }
-
-  .quote-detail-table {
-    min-width: 0;
-  }
+  .quote-detail-table-wrap { overflow: visible; }
+  .quote-detail-table { min-width: 0; }
 
   .quote-detail-table th,
   .quote-detail-table td {
@@ -1145,11 +1059,7 @@ textarea:focus-visible {
   .quote-detail-notes,
   .quote-history-entry,
   .quote-detail-section,
-  .quote-detail-totals {
-    break-inside: avoid;
-  }
+  .quote-detail-totals { break-inside: avoid; }
 
-  .quote-detail-card {
-    box-shadow: none !important;
-  }
+  .quote-detail-card { box-shadow: none !important; }
 }
