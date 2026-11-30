@@ -4,422 +4,407 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14243D">
-  <meta name="description" content="LiderTeklif İş Yönetim Sistemi">
   <title>LiderTeklif | İş Yönetim Sistemi</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">LT</div>
-      <div>
-        <strong>LiderTeklif</strong>
-        <small>İş Yönetim Sistemi</small>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">LT</div>
+        <div>
+          <strong>LiderTeklif</strong>
+          <span>İş Yönetim Sistemi</span>
+        </div>
       </div>
-    </div>
-    <div class="company">
-      <span class="company-dot"></span>
-      Lider Grup
-    </div>
-  </header>
-
-  <aside class="sidebar">
-    <div class="menu-label">ANA MENÜ</div>
-    <button class="menu-item active" data-page="dashboard">▦ <span>Genel Bakış</span></button>
-    <button class="menu-item" data-page="quotes">▤ <span>Teklifler</span></button>
-    <button class="menu-item" data-page="customers">♙ <span>Müşteriler</span></button>
-    <button class="menu-item" data-page="products">▣ <span>Ürün ve Hizmetler</span></button>
-
-    <div class="menu-label">YÖNETİM</div>
-    <button class="menu-item" data-page="employees">♧ <span>Çalışanlar ve Yetkiler</span></button>
-    <button class="menu-item" data-page="reports">▥ <span>Raporlar</span></button>
-
-    <div class="menu-label">ARAÇLAR</div>
-    <button class="menu-item" data-page="excel">▤ <span>Excel İşlemleri</span></button>
-    <button class="menu-item" data-page="pdf">▧ <span>PDF İşlemleri</span></button>
-    <button class="menu-item" data-page="settings">⚙ <span>Ayarlar</span></button>
-
-    <div class="sidebar-bottom">
-      <div class="user-avatar">LG</div>
-      <div>
+      <div class="topbar-company">
+        <span class="company-dot"></span>
         <strong>Lider Grup</strong>
-        <small>Yönetici hesabı</small>
       </div>
-    </div>
-  </aside>
+    </header>
 
-  <main class="main-content">
+    <aside class="sidebar">
+      <div class="sidebar-heading">MENÜ</div>
 
-    <!-- GENEL BAKIŞ -->
-    <section class="page active" id="dashboard">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">LİDER GRUP YÖNETİM PANELİ</p>
-          <h1>Genel Bakış</h1>
-          <p class="muted">İşletmenizin genel durumuna hoş geldiniz.</p>
-        </div>
-        <button class="primary-button" data-go="quotes">＋ Yeni Teklif</button>
-      </div>
+      <button class="menu-item active" data-page="dashboard">▦ Genel Bakış</button>
+      <button class="menu-item" data-page="quotes">▤ Teklifler</button>
+      <button class="menu-item" data-page="customers">♙ Müşteriler</button>
+      <button class="menu-item" data-page="products">▣ Ürün ve Hizmetler</button>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span>Toplam Teklif</span>
-          <strong>0</strong>
-          <small>Toplam kayıt</small>
-        </div>
-        <div class="stat-card">
-          <span>Onaylanan Teklif</span>
-          <strong>0</strong>
-          <small>Onaylanmış teklifler</small>
-        </div>
-        <div class="stat-card">
-          <span>Bekleyen Teklif</span>
-          <strong>0</strong>
-          <small>Yanıt bekleyen teklifler</small>
-        </div>
-        <div class="stat-card">
-          <span>Kayıtlı Müşteri</span>
-          <strong>0</strong>
-          <small>Toplam müşteri</small>
-        </div>
-      </div>
+      <div class="sidebar-heading">YÖNETİM</div>
+      <button class="menu-item" data-page="employees">♧ Çalışanlar ve Yetkiler</button>
+      <button class="menu-item" data-page="reports">▥ Raporlar</button>
 
-      <div class="content-card">
-        <div class="card-heading">
+      <div class="sidebar-heading">ARAÇLAR</div>
+      <button class="menu-item" data-page="excel">▤ Excel İşlemleri</button>
+      <button class="menu-item" data-page="pdf">▧ PDF İşlemleri</button>
+
+      <div class="sidebar-heading">SİSTEM</div>
+      <button class="menu-item" data-page="settings">⚙ Firma Ayarları</button>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- GENEL BAKIŞ -->
+      <section class="page active" id="dashboard">
+        <div class="page-heading">
           <div>
-            <h2>Son Teklifler</h2>
-            <p class="muted">Son işlemleriniz</p>
+            <p class="eyebrow">YÖNETİM PANELİ</p>
+            <h1>Genel Bakış</h1>
+            <p class="muted">İşletmenizin genel durumunu buradan takip edin.</p>
           </div>
-          <button class="text-button" data-go="quotes">Tümünü Gör →</button>
+          <button class="primary-button" data-go="quotes">+ Yeni Teklif</button>
         </div>
-        <div class="empty-state">
-          <div class="empty-icon">▤</div>
-          <h3>Henüz teklif bulunmuyor</h3>
-          <p>Oluşturduğunuz teklifler burada görüntülenecek.</p>
-        </div>
-      </div>
-    </section>
 
-    <!-- TEKLİFLER -->
-    <section class="page" id="quotes">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">SATIŞ YÖNETİMİ</p>
-          <h1>Teklifler</h1>
-          <p class="muted">Tekliflerinizi oluşturun ve takip edin.</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Toplam Teklif</span>
+            <strong>0</strong>
+            <small>Tüm teklifler</small>
+          </div>
+          <div class="stat-card">
+            <span>Onaylanan Teklif</span>
+            <strong>0</strong>
+            <small>Onaylanmış teklifler</small>
+          </div>
+          <div class="stat-card">
+            <span>Bekleyen Teklif</span>
+            <strong>0</strong>
+            <small>İşlem bekleyenler</small>
+          </div>
+          <div class="stat-card">
+            <span>Müşteri Sayısı</span>
+            <strong>0</strong>
+            <small>Kayıtlı müşteriler</small>
+          </div>
         </div>
-        <button class="primary-button" id="new-quote">＋ Yeni Teklif Oluştur</button>
-      </div>
 
-      <!-- TEKLİF LİSTESİ -->
-      <div class="content-card" id="quote-list">
-        <div class="empty-state">
-          <div class="empty-icon">▤</div>
-          <h3>Henüz teklif bulunmuyor</h3>
-          <p>Yeni teklif oluşturduğunuzda burada listelenecek.</p>
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <h2>Hoş geldiniz</h2>
+              <p class="muted">LiderTeklif yönetim paneline hoş geldiniz.</p>
+            </div>
+          </div>
+          <p>Tekliflerinizi oluşturabilir, müşterilerinizi yönetebilir ve işletmenizin iş süreçlerini takip edebilirsiniz.</p>
         </div>
-      </div>
+      </section>
 
-      <!-- YENİ TEKLİF FORMU -->
-      <div class="content-card" id="quote-form" hidden>
-        <div class="card-heading">
+      <!-- TEKLİFLER -->
+      <section class="page" id="quotes">
+        <div class="page-heading">
           <div>
-            <h2>Yeni Teklif Oluştur</h2>
-            <p class="muted">Teklif bilgilerini ve ürün kalemlerini girin.</p>
+            <p class="eyebrow">SATIŞ YÖNETİMİ</p>
+            <h1>Teklifler</h1>
+            <p class="muted">Fiyat tekliflerinizi oluşturun ve yönetin.</p>
           </div>
-          <button class="text-button" id="close-quote">← Tekliflere Dön</button>
+          <button class="primary-button" id="new-quote">+ Yeni Teklif Oluştur</button>
         </div>
 
-        <div class="form-grid">
-          <div class="form-field">
-            <label>Teklif numarası</label>
-            <input id="quote-number" type="text" readonly>
+        <div id="quote-list"></div>
+
+        <div class="content-card quote-form-card" id="quote-form" hidden>
+          <div class="card-heading">
+            <div>
+              <h2>Yeni Fiyat Teklifi</h2>
+              <p class="muted">Teklif bilgilerini eksiksiz doldurun.</p>
+            </div>
+            <button class="secondary-button" id="close-quote">Kapat</button>
           </div>
-          <div class="form-field">
-            <label>Teklif tarihi</label>
-            <input id="quote-date" type="date">
+
+          <div class="form-section">
+            <h3>Teklif Bilgileri</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Teklif No</label>
+                <input type="text" id="quote-number" readonly>
+              </div>
+              <div class="form-field">
+                <label>Teklif Tarihi</label>
+                <input type="date" id="quote-date">
+              </div>
+              <div class="form-field">
+                <label>Müşteri / Firma Adı *</label>
+                <input type="text" id="quote-customer" placeholder="Firma adı">
+              </div>
+              <div class="form-field">
+                <label>Yetkili Kişi</label>
+                <input type="text" id="quote-contact" placeholder="Yetkili kişi">
+              </div>
+              <div class="form-field">
+                <label>Telefon</label>
+                <input type="tel" id="quote-phone" placeholder="05xx xxx xx xx">
+              </div>
+              <div class="form-field">
+                <label>E-posta</label>
+                <input type="email" id="quote-email" placeholder="ornek@firma.com">
+              </div>
+              <div class="form-field">
+                <label>Proje Adı</label>
+                <input type="text" id="quote-project" placeholder="Proje adı">
+              </div>
+              <div class="form-field">
+                <label>Teklif Geçerlilik Süresi</label>
+                <input type="text" id="quote-validity" value="15 gün">
+              </div>
+            </div>
           </div>
-          <div class="form-field">
-            <label>Müşteri / Firma adı</label>
-            <input id="quote-customer" type="text" placeholder="Müşteri veya firma adı">
+
+          <div class="form-section">
+            <div class="section-title-row">
+              <h3>Ürün ve Hizmetler</h3>
+              <button type="button" class="secondary-button" id="add-quote-row">+ Satır Ekle</button>
+            </div>
+            <div id="quote-items"></div>
           </div>
-          <div class="form-field">
-            <label>Yetkili kişi</label>
-            <input id="quote-contact" type="text" placeholder="Ad soyad">
+
+          <div class="form-section">
+            <h3>Fiyatlandırma</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>İndirim Türü</label>
+                <select id="quote-discount-type">
+                  <option value="amount">Sabit Tutar (TL)</option>
+                  <option value="percent">Yüzde (%)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>İndirim Değeri</label>
+                <input type="number" id="quote-discount" min="0" value="0">
+              </div>
+              <div class="form-field">
+                <label>Ödeme Koşulları</label>
+                <input type="text" id="quote-payment" placeholder="Örn. Peşin / 30 gün">
+              </div>
+              <div class="form-field">
+                <label>Teklif Durumu</label>
+                <select id="quote-status">
+                  <option>Beklemede</option>
+                  <option>Görüşülüyor</option>
+                  <option>Onaylandı</option>
+                  <option>Reddedildi</option>
+                  <option>Tamamlandı</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="quote-total-box">
+              <div><span>Ara Toplam</span><strong id="quote-subtotal">₺0,00</strong></div>
+              <div><span>İndirim</span><strong id="quote-discount-total">₺0,00</strong></div>
+              <div><span>KDV</span><strong id="quote-vat-total">₺0,00</strong></div>
+              <div class="grand-total"><span>Genel Toplam</span><strong id="quote-grand-total">₺0,00</strong></div>
+            </div>
           </div>
-          <div class="form-field">
-            <label>Telefon</label>
-            <input id="quote-phone" type="tel" placeholder="05XX XXX XX XX">
+
+          <div class="form-section">
+            <h3>Teklif Notları</h3>
+            <div class="form-field">
+              <textarea id="quote-notes" rows="4" placeholder="Teklif hakkında eklemek istediğiniz notlar..."></textarea>
+            </div>
           </div>
-          <div class="form-field">
-            <label>E-posta</label>
-            <input id="quote-email" type="email" placeholder="ornek@firma.com">
-          </div>
-          <div class="form-field">
-            <label>Proje adı</label>
-            <input id="quote-project" type="text" placeholder="Proje adı (isteğe bağlı)">
-          </div>
-          <div class="form-field">
-            <label>Teklif geçerlilik süresi</label>
-            <input id="quote-validity" type="text" placeholder="Örn. 15 gün">
+
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancel-quote">Vazgeç</button>
+            <button type="button" class="primary-button" id="save-quote">Teklifi Kaydet</button>
           </div>
         </div>
 
-        <div class="section-divider"></div>
+        <div id="quote-detail" hidden>
+          <div class="quote-detail-toolbar">
+            <button class="secondary-button" id="back-to-quotes">← Tekliflere Dön</button>
+            <div>
+              <button class="secondary-button" id="quote-edit">Düzenle</button>
+              <button class="secondary-button" id="quote-print">PDF / Yazdır</button>
+              <button class="primary-button" id="quote-whatsapp">WhatsApp</button>
+            </div>
+          </div>
+          <div id="quote-detail-content"></div>
+        </div>
+      </section>
 
-        <div class="card-heading">
+      <!-- MÜŞTERİLER -->
+      <section class="page" id="customers">
+        <div class="page-heading">
           <div>
-            <h2>Ürün ve Hizmetler</h2>
-            <p class="muted">Teklifinize istediğiniz kadar kalem ekleyebilirsiniz.</p>
-          </div>
-          <button class="primary-button" id="add-quote-row">＋ Satır Ekle</button>
-        </div>
-
-        <div id="quote-items">
-          <div class="quote-item-row">
-            <div class="form-field item-description">
-              <label>Ürün / Hizmet açıklaması</label>
-              <input type="text" class="item-name" placeholder="Ürün veya hizmet adı">
-            </div>
-            <div class="form-field item-quantity">
-              <label>Miktar</label>
-              <input type="number" class="item-quantity-input" min="0" step="0.01" value="1">
-            </div>
-            <div class="form-field item-unit">
-              <label>Birim</label>
-              <select class="item-unit-select">
-                <option>Adet</option>
-                <option>Gün</option>
-                <option>Saat</option>
-                <option>Hafta</option>
-                <option>Ay</option>
-                <option>Koli</option>
-                <option>Paket</option>
-                <option>Kutu</option>
-                <option>Set</option>
-                <option>Metre</option>
-                <option>Metrekare</option>
-                <option>Kilogram</option>
-                <option>Litre</option>
-                <option>Kişi</option>
-                <option>Hizmet</option>
-                <option>Özel Birim</option>
-              </select>
-              <input type="text" class="custom-unit" placeholder="Birim adını yazın" hidden>
-            </div>
-            <div class="form-field item-price">
-              <label>Birim fiyat (TL)</label>
-              <input type="number" class="item-price-input" min="0" step="0.01" placeholder="0,00">
-            </div>
-            <div class="form-field item-vat">
-              <label>KDV</label>
-              <select class="item-vat-select">
-                <option value="0">%0</option>
-                <option value="1">%1</option>
-                <option value="10">%10</option>
-                <option value="20" selected>%20</option>
-              </select>
-            </div>
-            <div class="form-field item-total">
-              <label>Satır toplamı</label>
-              <input type="text" class="item-total-value" value="0,00 TL" readonly>
-            </div>
-            <button type="button" class="remove-item" title="Satırı kaldır">×</button>
+            <p class="eyebrow">MÜŞTERİ YÖNETİMİ</p>
+            <h1>Müşteriler</h1>
+            <p class="muted">Müşteri kayıtlarınızı buradan yönetin.</p>
           </div>
         </div>
+        <div class="content-card empty-state">
+          <h3>Müşteri yönetimi</h3>
+          <p>Bu bölüm sonraki geliştirme aşamasında hazırlanacak.</p>
+        </div>
+      </section>
 
-        <div class="section-divider"></div>
-
-        <div class="form-grid">
-          <div class="form-field">
-            <label>İndirim türü</label>
-            <select id="quote-discount-type">
-              <option value="amount">Tutar (TL)</option>
-              <option value="percent">Yüzde (%)</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>İndirim miktarı</label>
-            <input id="quote-discount" type="number" min="0" step="0.01" value="0">
-          </div>
-          <div class="form-field">
-            <label>Ödeme koşulları</label>
-            <input id="quote-payment" type="text" placeholder="Örn. İş başlangıcında ödeme">
-          </div>
-          <div class="form-field">
-            <label>Teklif durumu</label>
-            <select id="quote-status">
-              <option>Beklemede</option>
-              <option>Görüşülüyor</option>
-              <option>Onaylandı</option>
-              <option>Reddedildi</option>
-              <option>Tamamlandı</option>
-            </select>
+      <!-- ÜRÜNLER -->
+      <section class="page" id="products">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ÜRÜN YÖNETİMİ</p>
+            <h1>Ürün ve Hizmetler</h1>
+            <p class="muted">Ürün ve hizmet listenizi yönetin.</p>
           </div>
         </div>
-
-        <div class="form-field">
-          <label>Teklif notları</label>
-          <textarea id="quote-notes" rows="3" placeholder="Teklifinizle ilgili ek açıklamalar..."></textarea>
+        <div class="content-card empty-state">
+          <h3>Ürün ve hizmet yönetimi</h3>
+          <p>Bu bölüm sonraki geliştirme aşamasında hazırlanacak.</p>
         </div>
+      </section>
 
-        <div class="quote-summary">
-          <div><span>Ara toplam</span><strong id="quote-subtotal">0,00 TL</strong></div>
-          <div><span>İndirim</span><strong id="quote-discount-total">0,00 TL</strong></div>
-          <div><span>KDV toplamı</span><strong id="quote-vat-total">0,00 TL</strong></div>
-          <div class="grand-total"><span>Genel toplam</span><strong id="quote-grand-total">0,00 TL</strong></div>
-        </div>
-
-        <div class="form-actions">
-          <button class="secondary-button" id="cancel-quote">Vazgeç</button>
-          <button class="primary-button" id="save-quote">Teklifi Kaydet</button>
-        </div>
-      </div>
-
-      <!-- TEKLİF DETAY EKRANI -->
-      <div class="content-card quote-detail-card" id="quote-detail" hidden>
-        <div class="quote-detail-toolbar">
-          <button class="secondary-button" id="back-to-quotes">← Tekliflere Dön</button>
-          <div class="quote-detail-actions">
-            <button class="secondary-button" id="quote-whatsapp">WhatsApp ile Gönder</button>
-            <button class="secondary-button" id="quote-print">PDF / Yazdır</button>
-            <button class="primary-button" id="quote-edit">Teklifi Düzenle</button>
+      <!-- ÇALIŞANLAR -->
+      <section class="page" id="employees">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">KULLANICI YÖNETİMİ</p>
+            <h1>Çalışanlar ve Yetkiler</h1>
+            <p class="muted">Kullanıcı ve yetki yönetimi.</p>
           </div>
         </div>
-
-        <div id="quote-detail-content">
-          <!-- Teklif detayları script.js tarafından oluşturulacak. -->
-        </div>
-      </div>
-    </section>
-
-    <!-- MÜŞTERİLER -->
-    <section class="page" id="customers">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">MÜŞTERİ YÖNETİMİ</p>
-          <h1>Müşteriler</h1>
-          <p class="muted">Müşteri kayıtlarınızı yönetin.</p>
-        </div>
-        <button class="primary-button">＋ Yeni Müşteri</button>
-      </div>
-      <div class="content-card">
-        <div class="empty-state">
-          <h3>Müşteri kayıtları</h3>
-          <p>Müşteri bilgileri burada görüntülenecek.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ÜRÜN VE HİZMETLER -->
-    <section class="page" id="products">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">ÜRÜN KATALOĞU</p>
-          <h1>Ürün ve Hizmetler</h1>
-          <p class="muted">Ürünlerinizi ve hizmetlerinizi yönetin.</p>
-        </div>
-        <button class="primary-button">＋ Yeni Ürün</button>
-      </div>
-      <div class="content-card">
-        <div class="empty-state">
-          <h3>Ürün kataloğu</h3>
-          <p>Ürün ve hizmet kayıtlarınız burada olacak.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ÇALIŞANLAR -->
-    <section class="page" id="employees">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">EKİP YÖNETİMİ</p>
-          <h1>Çalışanlar ve Yetkiler</h1>
-          <p class="muted">Kullanıcıları ve erişim izinlerini yönetin.</p>
-        </div>
-        <button class="primary-button">＋ Çalışan Ekle</button>
-      </div>
-      <div class="content-card">
-        <div class="empty-state">
+        <div class="content-card empty-state">
           <h3>Çalışan yönetimi</h3>
-          <p>Çalışan hesapları burada görüntülenecek.</p>
+          <p>Bu bölüm sonraki geliştirme aşamasında hazırlanacak.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- RAPORLAR -->
-    <section class="page" id="reports">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">İŞLETME ANALİZİ</p>
-          <h1>Raporlar</h1>
-          <p class="muted">Teklif ve satış performansınızı inceleyin.</p>
+      <!-- RAPORLAR -->
+      <section class="page" id="reports">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ANALİZ</p>
+            <h1>Raporlar</h1>
+            <p class="muted">İşletme raporlarınızı inceleyin.</p>
+          </div>
         </div>
-      </div>
-      <div class="content-card">
-        <div class="empty-state">
-          <h3>Rapor merkezi</h3>
-          <p>İstatistikler ve grafikler burada olacak.</p>
+        <div class="content-card empty-state">
+          <h3>Raporlama</h3>
+          <p>Bu bölüm sonraki geliştirme aşamasında hazırlanacak.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- EXCEL -->
-    <section class="page" id="excel">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">DOSYA ARAÇLARI</p>
-          <h1>Excel İşlemleri</h1>
-          <p class="muted">Tablolarınızı içe ve dışa aktarın.</p>
+      <!-- EXCEL -->
+      <section class="page" id="excel">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">VERİ İŞLEMLERİ</p>
+            <h1>Excel İşlemleri</h1>
+            <p class="muted">Excel içe ve dışa aktarma işlemleri.</p>
+          </div>
         </div>
-      </div>
-      <div class="content-card">
-        <div class="empty-state">
-          <h3>Excel araçları</h3>
-          <p>Excel işlemleri burada olacak.</p>
+        <div class="content-card empty-state">
+          <h3>Excel işlemleri</h3>
+          <p>Bu bölüm sonraki geliştirme aşamasında hazırlanacak.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PDF -->
-    <section class="page" id="pdf">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">DOSYA ARAÇLARI</p>
-          <h1>PDF İşlemleri</h1>
-          <p class="muted">PDF belgelerinizi yönetin.</p>
+      <!-- PDF -->
+      <section class="page" id="pdf">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">BELGE İŞLEMLERİ</p>
+            <h1>PDF İşlemleri</h1>
+            <p class="muted">Teklif belgelerinizi yönetin.</p>
+          </div>
         </div>
-      </div>
-      <div class="content-card">
-        <div class="empty-state">
-          <h3>PDF araçları</h3>
-          <p>PDF işlemleri burada olacak.</p>
+        <div class="content-card empty-state">
+          <h3>PDF işlemleri</h3>
+          <p>Teklif detay ekranından PDF / Yazdır seçeneğini kullanabilirsiniz.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- AYARLAR -->
-    <section class="page" id="settings">
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">SİSTEM</p>
-          <h1>Ayarlar</h1>
-          <p class="muted">Program ve firma ayarlarını yönetin.</p>
+      <!-- FİRMA AYARLARI -->
+      <section class="page" id="settings">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">SİSTEM YÖNETİMİ</p>
+            <h1>Firma Ayarları</h1>
+            <p class="muted">Teklif belgelerinde kullanılacak firma bilgilerinizi düzenleyin.</p>
+          </div>
         </div>
-      </div>
-      <div class="content-card">
-        <div class="empty-state">
-          <h3>Program ayarları</h3>
-          <p>Firma bilgileri ve uygulama ayarları burada olacak.</p>
-        </div>
-      </div>
-    </section>
 
-  </main>
-</div>
+        <form id="company-settings-form">
 
-<script src="script.js"></script>
+          <div class="content-card settings-card">
+            <div class="card-heading">
+              <div>
+                <h2>Firma Kimliği</h2>
+                <p class="muted">Firma adı ve logosu teklif belgelerinde gösterilecektir.</p>
+              </div>
+            </div>
+
+            <div class="company-logo-settings">
+              <div class="company-logo-preview" id="company-logo-preview">
+                <span id="company-logo-placeholder">LOGO</span>
+                <img id="company-logo-image" alt="Firma logosu" hidden>
+              </div>
+
+              <div class="company-logo-controls">
+                <strong>Firma Logosu</strong>
+                <p class="muted">PNG, JPG veya WEBP formatında logo yükleyebilirsiniz.</p>
+                <label class="secondary-button logo-upload-button" for="company-logo-input">Logo Seç</label>
+                <input type="file" id="company-logo-input" accept="image/png,image/jpeg,image/webp" hidden>
+                <button type="button" class="text-button" id="remove-company-logo">Logoyu Kaldır</button>
+                <small class="muted">Önerilen: Kare veya yatay logo. En fazla 3 MB.</small>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="company-name">Firma Adı *</label>
+                <input type="text" id="company-name" placeholder="Firma unvanı" required>
+              </div>
+              <div class="form-field">
+                <label for="company-phone">Telefon</label>
+                <input type="tel" id="company-phone" placeholder="05xx xxx xx xx">
+              </div>
+              <div class="form-field">
+                <label for="company-email">E-posta</label>
+                <input type="email" id="company-email" placeholder="info@firma.com">
+              </div>
+              <div class="form-field">
+                <label for="company-website">Web Sitesi</label>
+                <input type="text" id="company-website" placeholder="www.firma.com">
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card settings-card">
+            <div class="card-heading">
+              <div>
+                <h2>Adres ve Vergi Bilgileri</h2>
+                <p class="muted">Teklif belgelerinizde yer alabilecek resmi bilgiler.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field full-width">
+                <label for="company-address">Firma Adresi</label>
+                <textarea id="company-address" rows="3" placeholder="Açık adresinizi yazın"></textarea>
+              </div>
+              <div class="form-field">
+                <label for="company-tax-office">Vergi Dairesi</label>
+                <input type="text" id="company-tax-office" placeholder="Vergi dairesi">
+              </div>
+              <div class="form-field">
+                <label for="company-tax-number">Vergi Numarası</label>
+                <input type="text" id="company-tax-number" placeholder="Vergi numarası">
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-footer">
+            <p class="muted">Bilgileriniz bu tarayıcıda saklanır ve teklif belgelerinde kullanılır.</p>
+            <button type="submit" class="primary-button" id="save-company-settings">Firma Bilgilerini Kaydet</button>
+          </div>
+
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
