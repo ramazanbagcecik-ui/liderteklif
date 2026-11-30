@@ -1325,3 +1325,53 @@ textarea:focus-visible {
     height: 55px;
   }
 }
+
+/* TÜM LOGO ALANLARINI AYARLAR BÖLÜMÜYLE EŞİTLE */
+
+/* Üst menü logosu */
+.brand-mark {
+  width: 85px !important;
+  min-width: 85px !important;
+  height: 85px !important;
+  flex: 0 0 85px !important;
+}
+
+/* Ayarlar bölümündeki logo */
+.company-logo-preview {
+  width: 85px !important;
+  min-width: 85px !important;
+  height: 85px !important;
+  flex: 0 0 85px !important;
+}
+
+/* Teklif ve PDF logoları */
+.quote-company-logo {
+  width: 85px !important;
+  min-width: 85px !important;
+  height: 85px !important;
+  flex: 0 0 85px !important;
+}
+
+/* Bütün logoların görüntü ayarı */
+.brand-mark img,
+.company-logo-preview img,
+.quote-company-logo img,
+.quote-company-logo-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+/* Mobil boyutlar */
+@media (max-width: 700px) {
+  .brand-mark,
+  .company-logo-preview,
+  .quote-company-logo {
+    width: 75px !important;
+    min-width: 75px !important;
+    height: 75px !important;
+    flex: 0 0 75px !important;
+  }
+}
+
