@@ -210,6 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
     updateCompanyLogoPreview();
   }
 
+  // LOGO ÖNİZLEME VE ÜST MENÜ
   function updateCompanyLogoPreview() {
     if (companyLogoImage && companyLogoPlaceholder) {
       if (company.logo) {
@@ -223,38 +224,25 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    // Firma logosunu sol üst menüde de güncelle
-updateCompanyHeader();
-}
-
-function updateCompanyHeader() {
-  const headerLogo = document.getElementById("app-brand-logo-image");
-  const fallback = document.getElementById("app-brand-fallback");
-
-  if (!headerLogo || !fallback) return;
-
-  if (company.logo) {
-    headerLogo.src = company.logo;
-    headerLogo.hidden = false;
-    fallback.hidden = true;
-  } else {
-    headerLogo.removeAttribute("src");
-    headerLogo.hidden = true;
-    fallback.textContent = company.name || "Firma Adı";
-    fallback.hidden = false;
+    updateCompanyHeader();
   }
-}
 
-    if (headerLogo && fallback) {
-      if (company.logo) {
-        headerLogo.src = company.logo;
-        headerLogo.hidden = false;
-        fallback.hidden = true;
-      } else {
-        headerLogo.removeAttribute("src");
-        headerLogo.hidden = true;
-        fallback.hidden = false;
-      }
+  // ÜST MENÜDE LOGO VEYA FİRMA ADI
+  function updateCompanyHeader() {
+    const headerLogo = document.getElementById("app-brand-logo-image");
+    const fallback = document.getElementById("app-brand-fallback");
+
+    if (!headerLogo || !fallback) return;
+
+    if (company.logo) {
+      headerLogo.src = company.logo;
+      headerLogo.hidden = false;
+      fallback.hidden = true;
+    } else {
+      headerLogo.removeAttribute("src");
+      headerLogo.hidden = true;
+      fallback.textContent = company.name || "Firma Adı";
+      fallback.hidden = false;
     }
   }
 
@@ -292,6 +280,7 @@ function updateCompanyHeader() {
     alert("Firma bilgileriniz başarıyla kaydedildi.");
   }
 
+  // LOGO BOYUTLANDIRMA
   function resizeCompanyLogo(file) {
     return new Promise(function (resolve, reject) {
       if (!file.type.match(/^image\/(png|jpeg|webp)$/)) {
@@ -861,13 +850,16 @@ function updateCompanyHeader() {
         }).join("")
       : `<p class="muted">Henüz durum değişikliği kaydı bulunmuyor.</p>`;
 
-    // LOGO ALANI: Resim küçük bir kapsayıcı içinde gösterilir
+    // FİRMA LOGOSU
     const companyLogoHTML = company.logo
       ? `<div class="quote-company-logo">
-           <img class="quote-company-logo-image" src="${company.logo}" alt="${escapeHTML(company.name)} logosu">
+           <img class="quote-company-logo-image"
+                src="${company.logo}"
+                alt="${escapeHTML(company.name || "Firma logosu")}">
          </div>`
-      : `<div class="quote-company-logo">LT</div>`;
+      : "";
 
+    // FİRMA BİLGİLERİ
     const companyDetails = [
       company.phone ? "Telefon: " + escapeHTML(company.phone) : "",
       company.email ? "E-posta: " + escapeHTML(company.email) : "",
@@ -884,8 +876,9 @@ function updateCompanyHeader() {
           <div class="quote-company-brand">
             ${companyLogoHTML}
             <div>
-              <h2>${escapeHTML(company.name || "Firma Adı")}</h2>
-              <p>LiderTeklif İş Yönetim Sistemi</p>
+              ${!company.logo
+                ? `<h2>${escapeHTML(company.name || "Firma Adı")}</h2>`
+                : ""}
               ${companyDetails.length
                 ? `<div class="quote-company-details">${companyDetails.map(function (line) {
                     return `<p>${line}</p>`;
@@ -999,7 +992,7 @@ function updateCompanyHeader() {
         </div>
 
         <div class="quote-detail-footer">
-          Bu teklif ${escapeHTML(company.name || "firma")} tarafından LiderTeklif İş Yönetim Sistemi üzerinden oluşturulmuştur.
+          Bu teklif ${escapeHTML(company.name || "firma")} tarafından hazırlanmıştır.
         </div>
       </div>
     `;
