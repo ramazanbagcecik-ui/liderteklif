@@ -19,6 +19,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const printButton = document.getElementById("quote-print");
   const whatsappButton = document.getElementById("quote-whatsapp");
 
+  const companyForm = document.getElementById("company-settings-form");
+  const companyLogoInput = document.getElementById("company-logo-input");
+  const companyLogoImage = document.getElementById("company-logo-image");
+  const companyLogoPlaceholder = document.getElementById("company-logo-placeholder");
+  const removeCompanyLogoButton = document.getElementById("remove-company-logo");
+
   const money = new Intl.NumberFormat("tr-TR", {
     style: "currency",
     currency: "TRY"
@@ -36,6 +42,17 @@ document.addEventListener("DOMContentLoaded", function () {
   let editingQuoteId = null;
   let currentDetailQuoteId = null;
 
+  let company = {
+    name: "Lider Grup",
+    phone: "",
+    email: "",
+    website: "",
+    address: "",
+    taxOffice: "",
+    taxNumber: "",
+    logo: ""
+  };
+
   // KAYITLARI YÜKLE
   try {
     const stored = JSON.parse(
@@ -45,6 +62,19 @@ document.addEventListener("DOMContentLoaded", function () {
     quotes = Array.isArray(stored) ? stored : [];
   } catch (error) {
     quotes = [];
+  }
+
+  // FİRMA BİLGİLERİNİ YÜKLE
+  try {
+    const storedCompany = JSON.parse(
+      localStorage.getItem("liderteklif_company")
+    );
+
+    if (storedCompany && typeof storedCompany === "object") {
+      company = { ...company, ...storedCompany };
+    }
+  } catch (error) {
+    console.warn("Firma bilgileri yüklenemedi.");
   }
 
   function cloneQuotes() {
@@ -60,6 +90,19 @@ document.addEventListener("DOMContentLoaded", function () {
       return true;
     } catch (error) {
       alert("Kayıt yapılamadı. Tarayıcı depolama alanını kontrol edin.");
+      return false;
+    }
+  }
+
+  function saveCompanyStorage() {
+    try {
+      localStorage.setItem(
+        "liderteklif_company",
+        JSON.stringify(company)
+      );
+      return true;
+    } catch (error) {
+      alert("Firma bilgileri kaydedilemedi. Logo boyutunu küçültüp tekrar deneyin.");
       return false;
     }
   }
@@ -123,6 +166,10 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     });
 
+    if (pageId === "settings") {
+      loadCompanyForm();
+    }
+
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -141,6 +188,191 @@ document.addEventListener("DOMContentLoaded", function () {
   function createQuoteNumber() {
     const date = localDate().replace(/-/g, "");
     return "LT-" + date + "-" + String(Date.now()).slice(-5);
+  }
+
+  // FİRMA AYARLARI
+  function loadCompanyForm() {
+    const fields = {
+      "company-name": company.name,
+      "company-phone": company.phone,
+      "company-email": company.email,
+      "company-website": company.website,
+      "company-address": company.address,
+      "company-tax-office": company.taxOffice,
+      "company-tax-number": company.taxNumber
+    };
+
+    Object.keys(fields).forEach(function (id) {
+      const input = document.getElementById(id);
+      if (input) input.value = fields[id] || "";
+    });
+
+    updateCompanyLogoPreview();
+  }
+
+  function updateCompanyLogoPreview() {
+    if (!companyLogoImage || !companyLogoPlaceholder) return;
+
+    if (company.logo) {
+      companyLogoImage.src = company.logo;
+      companyLogoImage.hidden = false;
+      companyLogoPlaceholder.hidden = true;
+    } else {
+      companyLogoImage.removeAttribute("src");
+      companyLogoImage.hidden = true;
+      companyLogoPlaceholder.hidden = false;
+    }
+  }
+
+  function saveCompanySettings(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("company-name").value.trim();
+
+    if (!name) {
+      alert("Lütfen firma adını girin.");
+      document.getElementById("company-name").focus();
+      return;
+    }
+
+    const oldCompany = { ...company };
+
+    company = {
+      ...company,
+      name,
+      phone: document.getElementById("company-phone").value.trim(),
+      email: document.getElementById("company-email").value.trim(),
+      website: document.getElementById("company-website").value.trim(),
+      address: document.getElementById("company-address").value.trim(),
+      taxOffice: document.getElementById("company-tax-office").value.trim(),
+      taxNumber: document.getElementById("company-tax-number").value.trim()
+    };
+
+    if (!saveCompanyStorage()) {
+      company = oldCompany;
+      return;
+    }
+
+    updateCompanyLogoPreview();
+    updateCompanyHeader();
+
+    alert("Firma bilgileriniz başarıyla kaydedildi.");
+  }
+
+  function updateCompanyHeader() {
+    const companyLabel = document.querySelector(".topbar-company strong");
+
+    if (companyLabel) {
+      companyLabel.textContent = company.name || "Firma Adı";
+    }
+  }
+
+  function resizeCompanyLogo(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file.type.match(/^image\/(png|jpeg|webp)$/)) {
+        reject(new Error("Lütfen PNG, JPG veya WEBP formatında bir görsel seçin."));
+        return;
+      }
+
+      if (file.size > 3 * 1024 * 1024) {
+        reject(new Error("Logo dosyası 3 MB'dan küçük olmalıdır."));
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function () {
+        const image = new Image();
+
+        image.onload = function () {
+          const maxDimension = 500;
+          const scale = Math.min(
+            1,
+            maxDimension / Math.max(image.width, image.height)
+          );
+
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+
+          const context = canvas.getContext("2d");
+
+          if (!context) {
+            reject(new Error("Logo işlenemedi."));
+            return;
+          }
+
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        };
+
+        image.onerror = function () {
+          reject(new Error("Görsel okunamadı."));
+        };
+
+        image.src = reader.result;
+      };
+
+      reader.onerror = function () {
+        reject(new Error("Dosya okunamadı."));
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (companyForm) {
+    companyForm.addEventListener("submit", saveCompanySettings);
+  }
+
+  if (companyLogoInput) {
+    companyLogoInput.addEventListener("change", async function () {
+      const file = companyLogoInput.files && companyLogoInput.files[0];
+
+      if (!file) return;
+
+      try {
+        const resizedLogo = await resizeCompanyLogo(file);
+        const oldLogo = company.logo;
+
+        company.logo = resizedLogo;
+
+        if (!saveCompanyStorage()) {
+          company.logo = oldLogo;
+          return;
+        }
+
+        updateCompanyLogoPreview();
+        alert("Firma logosu başarıyla kaydedildi.");
+      } catch (error) {
+        alert(error.message || "Logo yüklenirken bir hata oluştu.");
+      } finally {
+        companyLogoInput.value = "";
+      }
+    });
+  }
+
+  if (removeCompanyLogoButton) {
+    removeCompanyLogoButton.addEventListener("click", function () {
+      if (!company.logo) {
+        alert("Kaldırılacak bir logo bulunmuyor.");
+        return;
+      }
+
+      if (!confirm("Firma logosunu kaldırmak istiyor musunuz?")) return;
+
+      const oldLogo = company.logo;
+      company.logo = "";
+
+      if (!saveCompanyStorage()) {
+        company.logo = oldLogo;
+        return;
+      }
+
+      updateCompanyLogoPreview();
+      alert("Firma logosu kaldırıldı.");
+    });
   }
 
   // TEKLİF FORMU
@@ -602,15 +834,33 @@ document.addEventListener("DOMContentLoaded", function () {
         }).join("")
       : `<p class="muted">Henüz durum değişikliği kaydı bulunmuyor.</p>`;
 
+    const companyLogoHTML = company.logo
+      ? `<img class="quote-company-logo-image" src="${company.logo}" alt="${escapeHTML(company.name)} logosu">`
+      : `<div class="quote-company-logo">LT</div>`;
+
+    const companyDetails = [
+      company.phone ? "Telefon: " + escapeHTML(company.phone) : "",
+      company.email ? "E-posta: " + escapeHTML(company.email) : "",
+      company.website ? "Web: " + escapeHTML(company.website) : "",
+      company.address ? "Adres: " + escapeHTML(company.address) : "",
+      company.taxOffice ? "Vergi Dairesi: " + escapeHTML(company.taxOffice) : "",
+      company.taxNumber ? "Vergi No: " + escapeHTML(company.taxNumber) : ""
+    ].filter(Boolean);
+
     detailContent.innerHTML = `
       <div class="quote-paper">
 
         <div class="quote-paper-header">
           <div class="quote-company-brand">
-            <div class="quote-company-logo">LT</div>
+            ${companyLogoHTML}
             <div>
-              <h2>Lider Grup</h2>
+              <h2>${escapeHTML(company.name || "Firma Adı")}</h2>
               <p>LiderTeklif İş Yönetim Sistemi</p>
+              ${companyDetails.length
+                ? `<div class="quote-company-details">${companyDetails.map(function (line) {
+                    return `<p>${line}</p>`;
+                  }).join("")}</div>`
+                : ""}
             </div>
           </div>
 
@@ -719,7 +969,7 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
 
         <div class="quote-detail-footer">
-          Bu teklif LiderTeklif İş Yönetim Sistemi üzerinden oluşturulmuştur.
+          Bu teklif ${escapeHTML(company.name || "firma")} tarafından LiderTeklif İş Yönetim Sistemi üzerinden oluşturulmuştur.
         </div>
       </div>
     `;
@@ -998,11 +1248,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!quote) return;
 
     const totals = quote.totals || calculateQuoteTotals(quote);
+    const companyName = company.name || "Firma";
 
     const lines = [
       "Merhaba " + (quote.contact || quote.customer || ""),
       "",
-      "Lider Grup tarafından hazırlanan fiyat teklifimiz aşağıdadır.",
+      companyName + " tarafından hazırlanan fiyat teklifimiz aşağıdadır.",
       "Teklif No: " + quote.id,
       "Tarih: " + formatDate(quote.date),
       "Proje: " + (quote.project || "-"),
@@ -1011,10 +1262,12 @@ document.addEventListener("DOMContentLoaded", function () {
       "",
       "Teklif detaylarını incelemek için bizimle iletişime geçebilirsiniz.",
       "İyi çalışmalar dileriz.",
-      "Lider Grup"
+      companyName,
+      company.phone || "",
+      company.website || ""
     ];
 
-    const message = encodeURIComponent(lines.join("\n"));
+    const message = encodeURIComponent(lines.filter(Boolean).join("\n"));
 
     let phone = String(quote.phone || "").replace(/\D/g, "");
 
@@ -1148,5 +1401,7 @@ document.addEventListener("DOMContentLoaded", function () {
     calculateTotals
   );
 
+  updateCompanyHeader();
+  updateCompanyLogoPreview();
   renderQuotes();
 });
