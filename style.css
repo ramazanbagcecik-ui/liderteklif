@@ -524,6 +524,325 @@ textarea:focus-visible {
   margin-top: 20px;
 }
 
+/* TEKLİF LİSTE KARTLARI */
+
+.quote-records {
+  width: 100%;
+}
+
+.quote-record-card {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.quote-record-info {
+  min-width: 180px;
+}
+
+.quote-record-info strong {
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.quote-record-info p {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.quote-record-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quote-record-actions select {
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: white;
+  color: var(--text);
+}
+
+.quote-action-button {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: white;
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.quote-action-button:hover {
+  background: #F0F5FC;
+  border-color: #C9D8EC;
+}
+
+/* TEKLİF DETAY EKRANI */
+
+.quote-detail-card {
+  padding: 26px;
+}
+
+.quote-detail-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.quote-detail-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.quote-paper {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 35px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.quote-paper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  padding-bottom: 25px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.quote-company-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quote-company-logo {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.quote-company-brand h2 {
+  color: var(--navy);
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.quote-company-brand p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.quote-paper-title {
+  text-align: right;
+}
+
+.quote-paper-title h1 {
+  color: var(--navy);
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.quote-paper-title p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.quote-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 24px 0;
+}
+
+.quote-detail-section h3 {
+  color: var(--navy);
+  font-size: 13px;
+  margin: 0 0 13px;
+}
+
+.quote-detail-line {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.quote-detail-line span:first-child {
+  color: var(--muted);
+  min-width: 105px;
+}
+
+.quote-detail-line strong {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.quote-detail-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 10px 0 20px;
+}
+
+.quote-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.quote-detail-table th {
+  padding: 12px 10px;
+  background: #F1F5FA;
+  color: var(--navy);
+  font-size: 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.quote-detail-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  vertical-align: top;
+}
+
+.quote-detail-table th:last-child,
+.quote-detail-table td:last-child {
+  text-align: right;
+}
+
+.quote-detail-totals {
+  width: min(100%, 360px);
+  margin: 20px 0 25px auto;
+}
+
+.quote-detail-totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 9px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.quote-detail-totals strong {
+  color: var(--navy);
+}
+
+.quote-detail-totals .final-total {
+  border-top: 2px solid var(--navy);
+  margin-top: 8px;
+  padding-top: 14px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.quote-detail-totals .final-total strong {
+  color: var(--blue);
+  font-size: 19px;
+}
+
+.quote-detail-notes {
+  padding: 16px;
+  background: #F7F9FC;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.quote-detail-notes h3 {
+  color: var(--navy);
+  font-size: 13px;
+  margin: 0 0 9px;
+}
+
+.quote-detail-notes p {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.quote-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #EAF2FF;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.quote-history {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.quote-history h3 {
+  color: var(--navy);
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+
+.quote-history-entry {
+  border-left: 2px solid #D8E6F8;
+  padding: 2px 0 13px 15px;
+  margin-left: 5px;
+}
+
+.quote-history-entry strong {
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.quote-history-entry p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 5px 0 0;
+}
+
+.quote-detail-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 25px;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
 /* TABLET */
 
 @media (max-width: 1100px) {
@@ -682,6 +1001,62 @@ textarea:focus-visible {
   .form-actions button {
     width: 100%;
   }
+
+  .quote-detail-card {
+    padding: 13px;
+  }
+
+  .quote-detail-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .quote-detail-toolbar > button,
+  .quote-detail-actions button {
+    width: 100%;
+  }
+
+  .quote-detail-actions {
+    flex-direction: column;
+  }
+
+  .quote-paper {
+    padding: 17px;
+  }
+
+  .quote-paper-header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .quote-paper-title {
+    text-align: left;
+  }
+
+  .quote-paper-title h1 {
+    font-size: 21px;
+  }
+
+  .quote-detail-meta {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .quote-detail-line {
+    flex-wrap: wrap;
+  }
+
+  .quote-record-card {
+    align-items: flex-start;
+  }
+
+  .quote-record-actions {
+    width: 100%;
+  }
+
+  .quote-record-actions select {
+    width: 100%;
+  }
 }
 
 /* KÜÇÜK TELEFONLAR */
@@ -702,5 +1077,79 @@ textarea:focus-visible {
 
   .quote-item-row {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* PDF / YAZDIRMA */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: white !important;
+    color: #26364B !important;
+    font-size: 11px;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #quote-detail,
+  #quote-detail * {
+    visibility: visible !important;
+  }
+
+  #quote-detail {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+  }
+
+  .quote-detail-toolbar {
+    display: none !important;
+  }
+
+  .quote-paper {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .quote-detail-table-wrap {
+    overflow: visible;
+  }
+
+  .quote-detail-table {
+    min-width: 0;
+  }
+
+  .quote-detail-table th,
+  .quote-detail-table td {
+    font-size: 9px;
+    padding: 8px 6px;
+  }
+
+  .quote-detail-notes,
+  .quote-history-entry,
+  .quote-detail-section,
+  .quote-detail-totals {
+    break-inside: avoid;
+  }
+
+  .quote-detail-card {
+    box-shadow: none !important;
   }
 }
