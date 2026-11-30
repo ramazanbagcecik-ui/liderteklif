@@ -43,7 +43,7 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 0 30px;
   position: fixed;
   top: 0;
@@ -55,21 +55,22 @@ textarea:focus-visible {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0;
 }
 
-/* ÜST SOL FIRMA LOGOSU */
+/* ÜST SOL FİRMA LOGOSU */
 
 .brand-mark {
-  width: 46px;
-  height: 46px;
-  flex: 0 0 46px;
+  width: 85px;
+  height: 65px;
+  min-width: 85px;
+  flex: 0 0 85px;
   overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   background: transparent;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .brand-mark img {
@@ -77,10 +78,18 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: left center;
 }
 
 .brand-mark img[hidden] {
   display: none !important;
+}
+
+#app-brand-fallback {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
 }
 
 .brand-icon {
@@ -452,6 +461,7 @@ textarea:focus-visible {
 .company-logo-preview {
   width: 85px;
   height: 85px;
+  min-width: 85px;
   flex: 0 0 85px;
   display: flex;
   align-items: center;
@@ -769,9 +779,10 @@ textarea:focus-visible {
 /* TEKLİF BELGESİ LOGOSU */
 
 .quote-company-logo {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+  width: 85px;
+  height: 85px;
+  min-width: 85px;
+  flex: 0 0 85px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -788,9 +799,12 @@ textarea:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  background: white;
-  padding: 1px;
+  object-position: center;
+  background: transparent;
+  padding: 0;
 }
 
 .quote-company-brand h2 {
@@ -1030,9 +1044,10 @@ textarea:focus-visible {
   }
 
   .brand-mark {
-    width: 36px;
-    height: 36px;
-    flex-basis: 36px;
+    width: 75px;
+    height: 55px;
+    min-width: 75px;
+    flex-basis: 75px;
   }
 
   .brand-icon {
@@ -1113,6 +1128,7 @@ textarea:focus-visible {
   .company-logo-preview {
     width: 75px;
     height: 75px;
+    min-width: 75px;
     flex-basis: 75px;
   }
 
@@ -1171,6 +1187,13 @@ textarea:focus-visible {
   .quote-company-brand {
     align-items: flex-start;
     flex-wrap: wrap;
+  }
+
+  .quote-company-logo {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    flex-basis: 75px;
   }
 
   .quote-detail-meta {
@@ -1245,13 +1268,19 @@ textarea:focus-visible {
   }
 
   .quote-company-logo {
+    width: 85px !important;
+    height: 85px !important;
+    min-width: 85px !important;
+    flex: 0 0 85px !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
 
   .quote-company-logo img,
   .quote-company-logo-image {
-    object-fit: contain;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
 
   .quote-detail-table-wrap { overflow: visible; }
@@ -1276,102 +1305,3 @@ textarea:focus-visible {
 
   .quote-detail-card { box-shadow: none !important; }
 }
-/* Üst menü firma logosu */
-.topbar {
-  justify-content: flex-start;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
-.brand-mark {
-  width: 170px;
-  height: 65px;
-  min-width: 170px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  background: transparent;
-  border-radius: 0;
-  overflow: hidden;
-}
-
-.brand-mark img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: left center;
-}
-
-.brand-mark img[hidden] {
-  display: none !important;
-}
-
-#app-brand-fallback {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--navy);
-  white-space: nowrap;
-}
-
-@media (max-width: 600px) {
-  .brand-mark {
-    width: 140px;
-    min-width: 140px;
-    height: 55px;
-  }
-}
-
-/* TÜM LOGO ALANLARINI AYARLAR BÖLÜMÜYLE EŞİTLE */
-
-/* Üst menü logosu */
-.brand-mark {
-  width: 85px !important;
-  min-width: 85px !important;
-  height: 85px !important;
-  flex: 0 0 85px !important;
-}
-
-/* Ayarlar bölümündeki logo */
-.company-logo-preview {
-  width: 85px !important;
-  min-width: 85px !important;
-  height: 85px !important;
-  flex: 0 0 85px !important;
-}
-
-/* Teklif ve PDF logoları */
-.quote-company-logo {
-  width: 85px !important;
-  min-width: 85px !important;
-  height: 85px !important;
-  flex: 0 0 85px !important;
-}
-
-/* Bütün logoların görüntü ayarı */
-.brand-mark img,
-.company-logo-preview img,
-.quote-company-logo img,
-.quote-company-logo-image {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center !important;
-}
-
-/* Mobil boyutlar */
-@media (max-width: 700px) {
-  .brand-mark,
-  .company-logo-preview,
-  .quote-company-logo {
-    width: 75px !important;
-    min-width: 75px !important;
-    height: 75px !important;
-    flex: 0 0 75px !important;
-  }
-}
-
