@@ -211,16 +211,41 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updateCompanyLogoPreview() {
-    if (!companyLogoImage || !companyLogoPlaceholder) return;
+    if (companyLogoImage && companyLogoPlaceholder) {
+      if (company.logo) {
+        companyLogoImage.src = company.logo;
+        companyLogoImage.hidden = false;
+        companyLogoPlaceholder.hidden = true;
+      } else {
+        companyLogoImage.removeAttribute("src");
+        companyLogoImage.hidden = true;
+        companyLogoPlaceholder.hidden = false;
+      }
+    }
 
-    if (company.logo) {
-      companyLogoImage.src = company.logo;
-      companyLogoImage.hidden = false;
-      companyLogoPlaceholder.hidden = true;
-    } else {
-      companyLogoImage.removeAttribute("src");
-      companyLogoImage.hidden = true;
-      companyLogoPlaceholder.hidden = false;
+    // Firma logosunu sol üst menüde de güncelle
+    updateCompanyHeader();
+  }
+
+  function updateCompanyHeader() {
+    const companyLabel = document.querySelector(".topbar-company strong");
+    const headerLogo = document.getElementById("app-brand-logo-image");
+    const fallback = document.getElementById("app-brand-fallback");
+
+    if (companyLabel) {
+      companyLabel.textContent = company.name || "Firma Adı";
+    }
+
+    if (headerLogo && fallback) {
+      if (company.logo) {
+        headerLogo.src = company.logo;
+        headerLogo.hidden = false;
+        fallback.hidden = true;
+      } else {
+        headerLogo.removeAttribute("src");
+        headerLogo.hidden = true;
+        fallback.hidden = false;
+      }
     }
   }
 
@@ -254,17 +279,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     updateCompanyLogoPreview();
-    updateCompanyHeader();
 
     alert("Firma bilgileriniz başarıyla kaydedildi.");
-  }
-
-  function updateCompanyHeader() {
-    const companyLabel = document.querySelector(".topbar-company strong");
-
-    if (companyLabel) {
-      companyLabel.textContent = company.name || "Firma Adı";
-    }
   }
 
   function resizeCompanyLogo(file) {
@@ -344,6 +360,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         updateCompanyLogoPreview();
+
         alert("Firma logosu başarıyla kaydedildi.");
       } catch (error) {
         alert(error.message || "Logo yüklenirken bir hata oluştu.");
@@ -371,6 +388,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       updateCompanyLogoPreview();
+
       alert("Firma logosu kaldırıldı.");
     });
   }
@@ -834,8 +852,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }).join("")
       : `<p class="muted">Henüz durum değişikliği kaydı bulunmuyor.</p>`;
 
+    // LOGO ALANI: Resim küçük bir kapsayıcı içinde gösterilir
     const companyLogoHTML = company.logo
-      ? `<img class="quote-company-logo-image" src="${company.logo}" alt="${escapeHTML(company.name)} logosu">`
+      ? `<div class="quote-company-logo">
+           <img class="quote-company-logo-image" src="${company.logo}" alt="${escapeHTML(company.name)} logosu">
+         </div>`
       : `<div class="quote-company-logo">LT</div>`;
 
     const companyDetails = [
@@ -1401,7 +1422,7 @@ document.addEventListener("DOMContentLoaded", function () {
     calculateTotals
   );
 
-  updateCompanyHeader();
+  // İLK AÇILIŞ
   updateCompanyLogoPreview();
   renderQuotes();
 });
