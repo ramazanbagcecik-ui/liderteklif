@@ -14,6 +14,17 @@ document.addEventListener("DOMContentLoaded", function () {
   const itemsContainer = document.getElementById("quote-items");
   const saveQuoteButton = document.getElementById("save-quote");
 
+  const customerForm = document.getElementById("customer-form");
+  const customerFormCard = document.getElementById("customer-form-card");
+  const customerList = document.getElementById("customer-list");
+  const customerSearch = document.getElementById("customer-search");
+  const customerOptions = document.getElementById("customer-options");
+  const addCustomerButton = document.getElementById("add-customer-button");
+  const cancelCustomerButton = document.getElementById("cancel-customer");
+  const cancelCustomerFormButton = document.getElementById("cancel-customer-form");
+  let customers = [];
+  let editingCustomerId = null;
+
   const backToQuotesButton = document.getElementById("back-to-quotes");
   const editDetailButton = document.getElementById("quote-edit");
   const printButton = document.getElementById("quote-print");
@@ -62,6 +73,16 @@ document.addEventListener("DOMContentLoaded", function () {
     quotes = Array.isArray(stored) ? stored : [];
   } catch (error) {
     quotes = [];
+  }
+
+  // MÜŞTERİ KAYITLARINI YÜKLE
+  try {
+    const storedCustomers = JSON.parse(
+      localStorage.getItem("liderteklif_customers")
+    );
+    customers = Array.isArray(storedCustomers) ? storedCustomers : [];
+  } catch (error) {
+    customers = [];
   }
 
   // FİRMA BİLGİLERİNİ YÜKLE
@@ -168,6 +189,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (pageId === "settings") {
       loadCompanyForm();
+    }
+    if (pageId === "customers") {
+      renderCustomers();
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -391,11 +415,186 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // MÜŞTERİ YÖNETİMİ
+  function saveCustomersStorage() {
+    try {
+      localStorage.setItem("liderteklif_customers", JSON.stringify(customers));
+      return true;
+    } catch (error) {
+      alert("Müşteri kaydedilemedi. Tarayıcı depolama alanını kontrol edin.");
+      return false;
+    }
+  }
+
+  function renderCustomerOptions() {
+    if (!customerOptions) return;
+    customerOptions.innerHTML = customers.map(function (customer) {
+      return `<option value="${escapeHTML(customer.name)}"></option>`;
+    }).join("");
+  }
+
+  function renderCustomers() {
+    if (!customerList) return;
+    renderCustomerOptions();
+    const term = (customerSearch?.value || "").trim().toLocaleLowerCase("tr-TR");
+    const filtered = customers.filter(function (customer) {
+      return [customer.name, customer.contact, customer.phone, customer.email]
+        .some(function (value) {
+          return String(value || "").toLocaleLowerCase("tr-TR").includes(term);
+        });
+    });
+
+    if (!filtered.length) {
+      customerList.innerHTML = `<div class="empty-state"><h3>${customers.length ? "Aramanızla eşleşen müşteri bulunamadı" : "Henüz müşteri kaydı yok"}</h3><p>${customers.length ? "Farklı bir arama deneyin." : "Yeni Müşteri Ekle butonunu kullanarak ilk kaydınızı oluşturun."}</p></div>`;
+      updateDashboard();
+      return;
+    }
+
+    customerList.innerHTML = `<div class="card-heading"><div><h2>Müşteri Kayıtları</h2><p class="muted">${filtered.length} müşteri</p></div></div><div class="quote-records customer-records"></div>`;
+    const records = customerList.querySelector(".customer-records");
+
+    filtered.forEach(function (customer) {
+      const card = document.createElement("div");
+      card.className = "quote-record-card";
+      const info = document.createElement("div");
+      info.className = "quote-record-info";
+      const title = document.createElement("strong");
+      title.textContent = customer.name;
+      const detail = document.createElement("p");
+      detail.className = "muted";
+      detail.textContent = [customer.contact, customer.phone, customer.email].filter(Boolean).join(" · ") || "Ek iletişim bilgisi yok";
+      info.append(title, detail);
+
+      const actions = document.createElement("div");
+      actions.className = "quote-record-actions";
+      const editButton = createActionButton("Düzenle", "customer-edit");
+      const deleteButton = createActionButton("Sil", "customer-delete");
+      editButton.dataset.id = customer.id;
+      deleteButton.dataset.id = customer.id;
+      actions.append(editButton, deleteButton);
+      card.append(info, actions);
+      records.appendChild(card);
+    });
+    updateDashboard();
+  }
+
+  function resetCustomerForm() {
+    if (customerForm) customerForm.reset();
+    editingCustomerId = null;
+    const title = document.getElementById("customer-form-title");
+    const saveButton = document.getElementById("save-customer");
+    if (title) title.textContent = "Yeni Müşteri";
+    if (saveButton) saveButton.textContent = "Müşteriyi Kaydet";
+  }
+
+  function openCustomerForm(customer) {
+    resetCustomerForm();
+    if (customer) {
+      editingCustomerId = customer.id;
+      document.getElementById("customer-name").value = customer.name || "";
+      document.getElementById("customer-contact").value = customer.contact || "";
+      document.getElementById("customer-phone").value = customer.phone || "";
+      document.getElementById("customer-email").value = customer.email || "";
+      document.getElementById("customer-tax-office").value = customer.taxOffice || "";
+      document.getElementById("customer-tax-number").value = customer.taxNumber || "";
+      document.getElementById("customer-address").value = customer.address || "";
+      document.getElementById("customer-notes").value = customer.notes || "";
+      document.getElementById("customer-form-title").textContent = "Müşteriyi Düzenle";
+      document.getElementById("save-customer").textContent = "Değişiklikleri Kaydet";
+    }
+    customerFormCard.hidden = false;
+    document.getElementById("customer-name").focus();
+  }
+
+  function closeCustomerForm() {
+    customerFormCard.hidden = true;
+    resetCustomerForm();
+  }
+
+  function saveCustomer(event) {
+    event.preventDefault();
+    const name = document.getElementById("customer-name").value.trim();
+    if (!name) {
+      alert("Lütfen firma veya müşteri adını girin.");
+      document.getElementById("customer-name").focus();
+      return;
+    }
+    const duplicate = customers.find(function (item) {
+      return item.id !== editingCustomerId && item.name.trim().toLocaleLowerCase("tr-TR") === name.toLocaleLowerCase("tr-TR");
+    });
+    if (duplicate && !confirm("Bu isimde bir müşteri zaten kayıtlı. Yine de kaydetmek istiyor musunuz?")) return;
+
+    const existing = customers.find(function (item) { return item.id === editingCustomerId; });
+    const customer = {
+      id: existing ? existing.id : "CUS-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+      name,
+      contact: document.getElementById("customer-contact").value.trim(),
+      phone: document.getElementById("customer-phone").value.trim(),
+      email: document.getElementById("customer-email").value.trim(),
+      taxOffice: document.getElementById("customer-tax-office").value.trim(),
+      taxNumber: document.getElementById("customer-tax-number").value.trim(),
+      address: document.getElementById("customer-address").value.trim(),
+      notes: document.getElementById("customer-notes").value.trim(),
+      createdAt: existing ? existing.createdAt : new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    const oldCustomers = JSON.parse(JSON.stringify(customers));
+    if (existing) {
+      customers = customers.map(function (item) { return item.id === existing.id ? customer : item; });
+    } else {
+      customers.unshift(customer);
+    }
+    if (!saveCustomersStorage()) { customers = oldCustomers; return; }
+
+    // Müşteri bilgileri güncellendiğinde geçmiş tekliflerindeki iletişim bilgilerini de güncelle.
+    quotes.forEach(function (quote) {
+      if (quote.customerId === customer.id) {
+        quote.customer = customer.name;
+        quote.contact = customer.contact;
+        quote.phone = customer.phone;
+        quote.email = customer.email;
+        quote.updatedAt = new Date().toISOString();
+      }
+    });
+    saveStorage();
+    closeCustomerForm();
+    renderCustomers();
+    alert(existing ? "Müşteri bilgileri güncellendi." : "Müşteri başarıyla kaydedildi.");
+  }
+
+  function deleteCustomer(id) {
+    const customer = customers.find(function (item) { return item.id === id; });
+    if (!customer) return;
+    const linkedQuotes = quotes.filter(function (quote) { return quote.customerId === id; }).length;
+    const message = linkedQuotes
+      ? customer.name + " müşterisi " + linkedQuotes + " teklifle bağlantılı. Müşteri kaydını silerseniz teklifler korunur ancak müşteri bağlantısı kaldırılır. Devam edilsin mi?"
+      : customer.name + " müşteri kaydını silmek istiyor musunuz?";
+    if (!confirm(message)) return;
+    const oldCustomers = JSON.parse(JSON.stringify(customers));
+    const oldQuotes = cloneQuotes();
+    customers = customers.filter(function (item) { return item.id !== id; });
+    quotes.forEach(function (quote) { if (quote.customerId === id) quote.customerId = null; });
+    if (!saveCustomersStorage() || !saveStorage()) { customers = oldCustomers; quotes = oldQuotes; return; }
+    renderCustomers();
+    alert("Müşteri kaydı silindi. İlgili teklifler korunmuştur.");
+  }
+
+  function fillQuoteFromCustomer() {
+    const name = document.getElementById("quote-customer").value.trim().toLocaleLowerCase("tr-TR");
+    const customer = customers.find(function (item) { return item.name.trim().toLocaleLowerCase("tr-TR") === name; });
+    if (!customer) return;
+    document.getElementById("quote-contact").value = customer.contact || "";
+    document.getElementById("quote-phone").value = customer.phone || "";
+    document.getElementById("quote-email").value = customer.email || "";
+    document.getElementById("quote-customer").dataset.customerId = customer.id;
+  }
+
   // TEKLİF FORMU
   function resetQuoteForm() {
     document.getElementById("quote-number").value = createQuoteNumber();
     document.getElementById("quote-date").value = localDate();
     document.getElementById("quote-customer").value = "";
+    document.getElementById("quote-customer").dataset.customerId = "";
     document.getElementById("quote-contact").value = "";
     document.getElementById("quote-phone").value = "";
     document.getElementById("quote-email").value = "";
@@ -702,6 +901,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       date: document.getElementById("quote-date").value,
       customer,
+      customerId: document.getElementById("quote-customer").dataset.customerId || null,
       contact: document.getElementById("quote-contact").value.trim(),
       phone: document.getElementById("quote-phone").value.trim(),
       email: document.getElementById("quote-email").value.trim(),
@@ -759,6 +959,7 @@ document.addEventListener("DOMContentLoaded", function () {
       quote.date || localDate();
     document.getElementById("quote-customer").value =
       quote.customer || "";
+    document.getElementById("quote-customer").dataset.customerId = quote.customerId || "";
     document.getElementById("quote-contact").value =
       quote.contact || "";
     document.getElementById("quote-phone").value =
@@ -1232,6 +1433,13 @@ document.addEventListener("DOMContentLoaded", function () {
     return button;
   }
 
+  function customersCount() {
+    if (customers.length) return customers.length;
+    return new Set(quotes.map(function (quote) {
+      return (quote.customer || "").trim().toLocaleLowerCase("tr-TR");
+    }).filter(Boolean)).size;
+  }
+
   // GENEL BAKIŞ İSTATİSTİKLERİ
   function updateDashboard() {
     const statCards = document.querySelectorAll(
@@ -1249,11 +1457,7 @@ document.addEventListener("DOMContentLoaded", function () {
           quote.status === "Görüşülüyor";
       }).length;
 
-      const customers = new Set(
-        quotes.map(function (quote) {
-          return (quote.customer || "").trim().toLowerCase();
-        }).filter(Boolean)
-      ).size;
+      const customers = customersCount();
 
       statCards[0].textContent = quotes.length;
       statCards[1].textContent = approved;
@@ -1424,7 +1628,32 @@ document.addEventListener("DOMContentLoaded", function () {
     calculateTotals
   );
 
+  // MÜŞTERİ OLAYLARI
+  if (addCustomerButton) addCustomerButton.addEventListener("click", function () { openCustomerForm(); });
+  if (cancelCustomerButton) cancelCustomerButton.addEventListener("click", closeCustomerForm);
+  if (cancelCustomerFormButton) cancelCustomerFormButton.addEventListener("click", closeCustomerForm);
+  if (customerForm) customerForm.addEventListener("submit", saveCustomer);
+  if (customerSearch) customerSearch.addEventListener("input", renderCustomers);
+  if (customerList) customerList.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    const customer = customers.find(function (item) { return item.id === button.dataset.id; });
+    if (button.dataset.action === "customer-edit" && customer) openCustomerForm(customer);
+    if (button.dataset.action === "customer-delete") deleteCustomer(button.dataset.id);
+  });
+
+  const quoteCustomerInput = document.getElementById("quote-customer");
+  if (quoteCustomerInput) {
+    quoteCustomerInput.addEventListener("change", fillQuoteFromCustomer);
+    quoteCustomerInput.addEventListener("input", function () {
+      const currentName = quoteCustomerInput.value.trim().toLocaleLowerCase("tr-TR");
+      const match = customers.find(function (item) { return item.name.trim().toLocaleLowerCase("tr-TR") === currentName; });
+      quoteCustomerInput.dataset.customerId = match ? match.id : "";
+    });
+  }
+
   // İLK AÇILIŞ
   updateCompanyLogoPreview();
   renderQuotes();
+  renderCustomers();
 });

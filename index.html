@@ -1,3 +1,4 @@
+```
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -122,7 +123,8 @@
               </div>
               <div class="form-field">
                 <label>Müşteri / Firma Adı *</label>
-                <input type="text" id="quote-customer" placeholder="Firma adı">
+                <input type="text" id="quote-customer" list="customer-options" placeholder="Firma adı veya kayıtlı müşteri seçin">
+                <datalist id="customer-options"></datalist>
               </div>
               <div class="form-field">
                 <label>Yetkili Kişi</label>
@@ -228,9 +230,39 @@
             <p class="muted">Müşteri kayıtlarınızı buradan yönetin.</p>
           </div>
         </div>
-        <div class="content-card empty-state">
-          <h3>Müşteri yönetimi</h3>
-          <p>Bu bölüm sonraki geliştirme aşamasında hazırlanacak.</p>
+        <div class="page-heading">
+          <div></div>
+          <button type="button" class="primary-button" id="add-customer-button">+ Yeni Müşteri Ekle</button>
+        </div>
+
+        <div class="content-card" id="customer-form-card" hidden>
+          <div class="card-heading">
+            <div>
+              <h2 id="customer-form-title">Yeni Müşteri</h2>
+              <p class="muted">Müşteri ve firma bilgilerini kaydedin.</p>
+            </div>
+            <button type="button" class="secondary-button" id="cancel-customer">Kapat</button>
+          </div>
+          <form id="customer-form">
+            <div class="form-grid">
+              <div class="form-field"><label for="customer-name">Firma / Müşteri Adı *</label><input id="customer-name" type="text" required placeholder="Firma veya müşteri adı"></div>
+              <div class="form-field"><label for="customer-contact">Yetkili Kişi</label><input id="customer-contact" type="text" placeholder="Yetkili kişi"></div>
+              <div class="form-field"><label for="customer-phone">Telefon</label><input id="customer-phone" type="tel" placeholder="05xx xxx xx xx"></div>
+              <div class="form-field"><label for="customer-email">E-posta</label><input id="customer-email" type="email" placeholder="ornek@firma.com"></div>
+              <div class="form-field"><label for="customer-tax-office">Vergi Dairesi</label><input id="customer-tax-office" type="text" placeholder="Vergi dairesi"></div>
+              <div class="form-field"><label for="customer-tax-number">Vergi Numarası</label><input id="customer-tax-number" type="text" placeholder="Vergi numarası"></div>
+              <div class="form-field full-width"><label for="customer-address">Adres</label><textarea id="customer-address" rows="3" placeholder="Açık adres"></textarea></div>
+              <div class="form-field full-width"><label for="customer-notes">Müşteri Notları</label><textarea id="customer-notes" rows="3" placeholder="İsteğe bağlı notlar"></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="secondary-button" id="cancel-customer-form">Vazgeç</button>
+              <button type="submit" class="primary-button" id="save-customer">Müşteriyi Kaydet</button>
+            </div>
+          </form>
+        </div>
+        <div class="content-card" id="customer-list-card">
+          <div class="form-field"><label for="customer-search">Müşteri Ara</label><input type="search" id="customer-search" placeholder="Firma adı, yetkili, telefon veya e-posta ara"></div>
+          <div id="customer-list"></div>
         </div>
       </section>
 
@@ -403,3 +435,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+```
