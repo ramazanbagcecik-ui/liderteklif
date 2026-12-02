@@ -1305,3 +1305,74 @@ textarea:focus-visible {
 
   .quote-detail-card { box-shadow: none !important; }
 }
+/* GİRİŞ EKRANI */
+
+.login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--light);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.login-logo {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 15px;
+  background: var(--navy);
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.login-card h1 {
+  color: var(--navy);
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.login-card > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.login-card form {
+  text-align: left;
+}
+
+.login-card form button {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 10px;
+}
+
+.login-error {
+  color: #D84A4A;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 25px 20px;
+  }
+}
