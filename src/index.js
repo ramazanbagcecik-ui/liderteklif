@@ -1,4 +1,3 @@
-
 const json = (data, status = 200, extraHeaders = {}) => {
   return new Response(JSON.stringify(data), {
     status,
@@ -169,7 +168,6 @@ export default {
     }
 
     try {
-      // VERİTABANI TESTİ
       if (path === "/api/test" && request.method === "GET") {
         const result = await env.DB.prepare(
           "SELECT name FROM sqlite_master WHERE type='table'"
@@ -182,7 +180,6 @@ export default {
         });
       }
 
-      // İLK KURULUM DURUMU
       if (path === "/api/setup-status" && request.method === "GET") {
         const result = await env.DB.prepare(
           "SELECT COUNT(*) AS total FROM employees"
@@ -194,26 +191,37 @@ export default {
         });
       }
 
-      // İLK YÖNETİCİ HESABI
       if (path === "/api/setup" && request.method === "POST") {
         const body = await request.json();
 
         const { setupKey, companyName, username, password, fullName } = body;
 
         if (!env.SESSION_SECRET) {
-          return json({ success: false, error: "SESSION_SECRET ayarlanmamış." }, 500);
+          return json({
+            success: false,
+            error: "SESSION_SECRET ayarlanmamış."
+          }, 500);
         }
 
         if (setupKey !== env.SESSION_SECRET) {
-          return json({ success: false, error: "Kurulum anahtarı hatalı." }, 401);
+          return json({
+            success: false,
+            error: "Kurulum anahtarı hatalı."
+          }, 401);
         }
 
         if (!companyName || !username || !password || !fullName) {
-          return json({ success: false, error: "Tüm alanları doldurun." }, 400);
+          return json({
+            success: false,
+            error: "Tüm alanları doldurun."
+          }, 400);
         }
 
         if (String(password).length < 8) {
-          return json({ success: false, error: "Şifre en az 8 karakter olmalı." }, 400);
+          return json({
+            success: false,
+            error: "Şifre en az 8 karakter olmalı."
+          }, 400);
         }
 
         const existing = await env.DB.prepare(
@@ -221,7 +229,10 @@ export default {
         ).first();
 
         if (Number(existing.total) > 0) {
-          return json({ success: false, error: "İlk kurulum zaten yapılmış." }, 403);
+          return json({
+            success: false,
+            error: "İlk kurulum zaten yapılmış."
+          }, 403);
         }
 
         const companyId = crypto.randomUUID();
@@ -267,14 +278,16 @@ export default {
         });
       }
 
-      // GİRİŞ
       if (path === "/api/login" && request.method === "POST") {
         const body = await request.json();
         const username = String(body.username || "").trim().toLowerCase();
         const password = String(body.password || "");
 
         if (!username || !password) {
-          return json({ success: false, error: "Kullanıcı adı ve şifre gerekli." }, 400);
+          return json({
+            success: false,
+            error: "Kullanıcı adı ve şifre gerekli."
+          }, 400);
         }
 
         const employee = await env.DB.prepare(`
@@ -285,7 +298,10 @@ export default {
         `).bind(username).first();
 
         if (!employee || !(await verifyPassword(password, employee.password_hash))) {
-          return json({ success: false, error: "Kullanıcı adı veya şifre hatalı." }, 401);
+          return json({
+            success: false,
+            error: "Kullanıcı adı veya şifre hatalı."
+          }, 401);
         }
 
         const token = await createSession(env, employee);
@@ -304,12 +320,14 @@ export default {
         });
       }
 
-      // OTURUM KONTROLÜ
       if (path === "/api/me" && request.method === "GET") {
         const session = await getSession(request, env);
 
         if (!session) {
-          return json({ success: false, error: "Oturum bulunamadı." }, 401);
+          return json({
+            success: false,
+            error: "Oturum bulunamadı."
+          }, 401);
         }
 
         return json({
@@ -324,7 +342,6 @@ export default {
         });
       }
 
-      // ÇIKIŞ
       if (path === "/api/logout" && request.method === "POST") {
         const token = getCookie(request, COOKIE_NAME);
 
@@ -341,18 +358,21 @@ export default {
         });
       }
 
-      // TANINMAYAN API ADRESİ
       if (path.startsWith("/api/")) {
-        return json({ success: false, error: "API adresi bulunamadı." }, 404);
+        return json({
+          success: false,
+          error: "API adresi bulunamadı."
+        }, 404);
       }
 
-      // WEB SİTESİ DOSYALARI
       return env.ASSETS.fetch(request);
 
     } catch (error) {
+      console.error("LiderTeklif API Hatası:", error);
+
       return json({
         success: false,
-        error: "Sunucu hatası oluştu."
+        error: error.message || "Bilinmeyen sunucu hatası."
       }, 500);
     }
   }
