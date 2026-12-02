@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "liderteklif",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "liderteklif-db",
+      "database_id": "4a7745e0-f3db-43d1-bf39-cabf7d2ea471"
+    }
+  ]
+}
