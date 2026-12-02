@@ -1,4 +1,130 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+  
+  // GİRİŞ VE İLK KURULUM
+  async function initializeAuthentication() {
+    const loginScreen = document.getElementById("login-screen");
+    const setupScreen = document.getElementById("setup-screen");
+
+    const showLogin = () => {
+      if (loginScreen) loginScreen.hidden = false;
+      if (setupScreen) setupScreen.hidden = true;
+    };
+
+    const showSetup = () => {
+      if (loginScreen) loginScreen.hidden = true;
+      if (setupScreen) setupScreen.hidden = false;
+    };
+
+    const showApp = () => {
+      if (loginScreen) loginScreen.hidden = true;
+      if (setupScreen) setupScreen.hidden = true;
+    };
+
+    try {
+      const statusResponse = await fetch("/api/setup-status");
+      if (!statusResponse.ok) throw new Error("Sunucuya ulaşılamadı.");
+
+      const status = await statusResponse.json();
+
+      if (status.setupRequired) {
+        showSetup();
+      } else {
+        const meResponse = await fetch("/api/me", {
+          credentials: "include"
+        });
+
+        if (meResponse.ok) {
+          const me = await meResponse.json();
+
+          if (me.success) {
+            showApp();
+            return true;
+          }
+        }
+
+        showLogin();
+      }
+    } catch (error) {
+      alert("Sunucu bağlantısı kurulamadı: " + error.message);
+      showLogin();
+      return false;
+    }
+
+    const loginForm = document.getElementById("login-form");
+    const setupForm = document.getElementById("setup-form");
+
+    if (loginForm) {
+      loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById("login-username").value.trim();
+        const password = document.getElementById("login-password").value;
+        const errorBox = document.getElementById("login-error");
+
+        try {
+          const response = await fetch("/api/login", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            if (errorBox) errorBox.textContent = result.error || "Giriş başarısız.";
+            return;
+          }
+
+          location.reload();
+        } catch (error) {
+          if (errorBox) errorBox.textContent = "Sunucu bağlantısı kurulamadı.";
+        }
+      });
+    }
+
+    if (setupForm) {
+      setupForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const errorBox = document.getElementById("setup-error");
+
+        const data = {
+          companyName: document.getElementById("setup-company").value.trim(),
+          fullName: document.getElementById("setup-fullname").value.trim(),
+          username: document.getElementById("setup-username").value.trim(),
+          password: document.getElementById("setup-password").value,
+          setupKey: document.getElementById("setup-key").value
+        };
+
+        try {
+          const response = await fetch("/api/setup", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            if (errorBox) errorBox.textContent = result.error || "Kurulum başarısız.";
+            return;
+          }
+
+          location.reload();
+        } catch (error) {
+          if (errorBox) errorBox.textContent = "Sunucu bağlantısı kurulamadı.";
+        }
+      });
+    }
+
+    return false;
+  }
+
+  const isAuthenticated = await initializeAuthentication();
+  if (!isAuthenticated) return;
+
   const menuButtons = document.querySelectorAll(".menu-item[data-page]");
   const pages = document.querySelectorAll(".page");
 
