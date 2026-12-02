@@ -1,61 +1,90 @@
-```
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14243D">
+  <title>LiderTeklif | İş Yönetim Sistemi</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <!-- GİRİŞ EKRANI -->
-<div id="login-screen" class="login-screen">
-  <div class="login-card">
-    <div class="login-logo">LG</div>
-    <h1>LiderTeklif</h1>
-    <p>Lider Grup Teklif Yönetim Sistemi</p>
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">LG</div>
+      <h1>LiderTeklif</h1>
+      <p>Lider Grup Teklif Yönetim Sistemi</p>
 
-    <form id="login-form">
-      <div class="form-field">
-        <label for="login-username">Kullanıcı adı</label>
-        <input
-          type="text"
-          id="login-username"
-          placeholder="Kullanıcı adınızı girin"
-          required
-        >
-      </div>
+      <form id="login-form">
+        <div class="form-field">
+          <label for="login-username">Kullanıcı adı</label>
+          <input type="text" id="login-username" placeholder="Kullanıcı adınızı girin" required>
+        </div>
 
-      <div class="form-field">
-        <label for="login-password">Şifre</label>
-        <input
-          type="password"
-          id="login-password"
-          placeholder="Şifrenizi girin"
-          required
-        >
-      </div>
+        <div class="form-field">
+          <label for="login-password">Şifre</label>
+          <input type="password" id="login-password" placeholder="Şifrenizi girin" required>
+        </div>
 
-      <button type="submit" class="primary-button">
-        Giriş Yap
-      </button>
-
-      <p id="login-error" class="login-error" hidden></p>
-    </form>
+        <button type="submit" class="primary-button">Giriş Yap</button>
+        <p id="login-error" class="login-error" hidden></p>
+      </form>
+    </div>
   </div>
-</div>
+
+  <!-- İLK FİRMA KURULUM EKRANI -->
+  <div id="setup-screen" class="login-screen" hidden>
+    <div class="login-card">
+      <div class="login-logo">LG</div>
+      <h1>LiderTeklif Kurulumu</h1>
+      <p>İlk yönetici hesabınızı oluşturun.</p>
+
+      <form id="setup-form">
+        <div class="form-field">
+          <label for="setup-company">Firma adı</label>
+          <input id="setup-company" type="text" value="Lider Grup" required>
+        </div>
+
+        <div class="form-field">
+          <label for="setup-fullname">Ad Soyad</label>
+          <input id="setup-fullname" type="text" placeholder="Adınız Soyadınız" required>
+        </div>
+
+        <div class="form-field">
+          <label for="setup-username">Yönetici kullanıcı adı</label>
+          <input id="setup-username" type="text" placeholder="Kullanıcı adı" required>
+        </div>
+
+        <div class="form-field">
+          <label for="setup-password">Yönetici şifresi</label>
+          <input id="setup-password" type="password" minlength="8" placeholder="En az 8 karakter" required>
+        </div>
+
+        <div class="form-field">
+          <label for="setup-key">Kurulum anahtarı</label>
+          <input id="setup-key" type="password" placeholder="Cloudflare SESSION_SECRET" required>
+        </div>
+
+        <button type="submit" class="primary-button">
+          Firma ve Yönetici Hesabını Oluştur
+        </button>
+
+        <p id="setup-error" class="login-error" hidden></p>
+      </form>
+    </div>
+  </div>
 
   <div class="app-shell">
 
-    <header class="topbar">  <title>LiderTeklif | İş Yönetim Sistemi</title>
-
-  <div class="brand">
-    <div class="brand-mark" id="app-brand-logo">
-      <span id="app-brand-fallback">Firma Adı</span>
-      <img id="app-brand-logo-image" alt="Firma logosu" hidden>
-    </div>
-  </div>
-</header>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" id="app-brand-logo">
+          <span id="app-brand-fallback">Firma Adı</span>
+          <img id="app-brand-logo-image" alt="Firma logosu" hidden>
+        </div>
+      </div>
+    </header>
 
     <aside class="sidebar">
       <div class="sidebar-heading">MENÜ</div>
@@ -63,7 +92,7 @@
       <button class="menu-item active" data-page="dashboard">▦ Genel Bakış</button>
       <button class="menu-item" data-page="quotes">▤ Teklifler</button>
       <button class="menu-item" data-page="customers">♙ Müşteriler</button>
-      
+
       <div class="sidebar-heading">YÖNETİM</div>
       <button class="menu-item" data-page="employees">♧ Çalışanlar ve Yetkiler</button>
       <button class="menu-item" data-page="reports">▥ Raporlar</button>
@@ -387,7 +416,6 @@
         </div>
 
         <form id="company-settings-form">
-
           <div class="content-card settings-card">
             <div class="card-heading">
               <div>
@@ -460,7 +488,6 @@
             <p class="muted">Bilgileriniz bu tarayıcıda saklanır ve teklif belgelerinde kullanılır.</p>
             <button type="submit" class="primary-button" id="save-company-settings">Firma Bilgilerini Kaydet</button>
           </div>
-
         </form>
       </section>
 
@@ -470,4 +497,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-```
