@@ -5,14 +5,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14243D">
-  <title>LiderTeklif | İş Yönetim Sistemi</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- GİRİŞ EKRANI -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">LG</div>
+    <h1>LiderTeklif</h1>
+    <p>Lider Grup Teklif Yönetim Sistemi</p>
+
+    <form id="login-form">
+      <div class="form-field">
+        <label for="login-username">Kullanıcı adı</label>
+        <input
+          type="text"
+          id="login-username"
+          placeholder="Kullanıcı adınızı girin"
+          required
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="login-password">Şifre</label>
+        <input
+          type="password"
+          id="login-password"
+          placeholder="Şifrenizi girin"
+          required
+        >
+      </div>
+
+      <button type="submit" class="primary-button">
+        Giriş Yap
+      </button>
+
+      <p id="login-error" class="login-error" hidden></p>
+    </form>
+  </div>
+</div>
 
   <div class="app-shell">
 
-    <header class="topbar">
+    <header class="topbar">  <title>LiderTeklif | İş Yönetim Sistemi</title>
+
   <div class="brand">
     <div class="brand-mark" id="app-brand-logo">
       <span id="app-brand-fallback">Firma Adı</span>
